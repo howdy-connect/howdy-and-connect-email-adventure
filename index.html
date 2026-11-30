@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Choose Your H&amp;C Adventure | Howdy &amp; Connect</title>
+<style>
+:root{--maroon:#500000;--deep:#390000;--gold:#b5a36a;--cream:#f7f6f2;--ink:#292522;--muted:#716d68;--line:#e8e2d8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f1eb;color:var(--ink);font-family:Arial,sans-serif;line-height:1.55}
+.topline{background:var(--deep);color:#f2e8d4;text-align:center;padding:9px 14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{max-width:1180px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:14px}.brand img{width:82px;height:60px;object-fit:contain}.brand span{font-family:"Playfair Display",serif;color:var(--maroon);font-weight:700;font-size:17px;line-height:1.1}.brand small{display:block;font:700 10px "DM Sans";letter-spacing:.13em;color:#8d7847;margin-top:5px;text-transform:uppercase}.navnote{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.hero{background:linear-gradient(90deg,rgba(47,0,0,.96),rgba(80,0,0,.88) 56%,rgba(42,20,12,.34)),url("assets/images/aggieland-campus-walkway.jpg") center 45%/cover; color:white;padding:56px 24px 62px}.hero-inner{max-width:1120px;margin:auto}.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:#dfcb91}.hero h1{font:800 clamp(36px,5vw,60px)/1.04 "Playfair Display",Georgia,serif;max-width:760px;margin:13px 0}.hero p{max-width:660px;color:#f7eee8;font-size:16px;margin:0}.hero-tag{display:inline-flex;border:1px solid #d7c38b;border-radius:99px;padding:7px 13px;color:#f4e5b9;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:24px}
+main{max-width:1120px;margin:-25px auto 70px;padding:0 22px;position:relative}.shell{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px #26170f12;overflow:hidden}.progress{display:flex;gap:7px;padding:18px 24px;background:#fcfbf8;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.progress span{height:5px;flex:1;background:#e8e2d8;border-radius:20px}.progress span.active{background:var(--maroon)}
+.content{padding:34px 34px 42px}.content+.content{border-top:1px solid var(--line);background:#fff}.step-label{font-size:11px;color:#8d7847;letter-spacing:.15em;text-transform:uppercase;font-weight:800}.content h2{font:700 clamp(26px,3vw,37px)/1.15 "Playfair Display",Georgia,serif;color:var(--maroon);margin:8px 0 9px}.lead{color:var(--muted);max-width:780px;margin:0 0 24px}
+.personas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.persona{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:145px 1fr;background:white;cursor:pointer;transition:.18s;text-align:left;padding:0;color:inherit}.persona:hover{transform:translateY(-2px);box-shadow:0 10px 25px #2c160e12;border-color:#b7a477}.persona.selected{border:2px solid var(--maroon);box-shadow:0 0 0 3px #50000012}.persona img{width:100%;height:100%;min-height:190px;object-fit:cover}.persona-copy{padding:18px}.persona-copy h3{font:700 22px "Playfair Display";color:var(--maroon);margin:0 0 4px}.meta{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#8c7847;font-weight:800}.persona-copy p{font-size:13px;color:var(--muted);margin:10px 0 0}.persona-foot{font-size:11px;color:var(--maroon);font-weight:800;margin-top:14px}
+.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.choice{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff;display:flex;gap:14px;padding:10px;cursor:pointer;text-align:left;color:inherit;transition:.18s;min-height:116px}.choice:hover{border-color:#b7a477;box-shadow:0 7px 18px #2c160e0c}.choice.selected{border:2px solid var(--maroon);background:#fffdf9;box-shadow:0 0 0 3px #5000000d}.choice img{width:118px;min-height:94px;object-fit:cover;border-radius:6px}.choice h3{font:700 17px "Playfair Display";color:var(--maroon);margin:3px 0 4px}.choice p{font-size:12px;color:var(--muted);margin:0}.choice .check{margin-left:auto;color:var(--maroon);font-size:19px;align-self:flex-start;padding:4px}
+.insight-panel{margin-top:16px;padding:16px 18px;background:#f8f5ee;border:1px solid #e8e2d8;border-left:4px solid var(--gold);border-radius:0 9px 9px 0;animation:reveal .28s ease}.insight-panel h3{font:700 18px "Playfair Display";color:var(--maroon);margin:0 0 5px}.insight-panel p{font-size:13px;color:#62594d;margin:0}.insight-panel .meta{margin-bottom:6px}@keyframes reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.note{background:#f8f5ee;border-left:4px solid var(--gold);padding:13px 16px;color:#62594d;font-size:13px;border-radius:0 8px 8px 0;margin:20px 0 0}.note strong{color:var(--maroon)}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}.btn{border:0;border-radius:4px;padding:12px 20px;font:700 13px "DM Sans";cursor:pointer}.btn-primary{background:var(--maroon);color:white}.btn-primary:hover{background:var(--deep)}.btn-secondary{background:white;border:1px solid var(--line);color:#5b5149}.btn:disabled{opacity:.35;cursor:not-allowed}
+.path-card{border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0;background:#fff}.path-card h3{font:700 21px "Playfair Display";color:var(--maroon);margin:0 0 5px}.path-card p{margin:0;color:var(--muted);font-size:13px}.message-preview{background:#f8f5ee;border-radius:10px;padding:18px;margin-top:16px}.message-preview .mail-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8d7847;font-weight:800}.message-preview h4{font:700 23px "Playfair Display";color:var(--maroon);margin:7px 0}.message-preview p{margin:0;color:#5e554e;font-size:14px}.mini-cta{display:inline-block;background:var(--maroon);color:#fff;padding:9px 13px;border-radius:3px;font-size:11px;font-weight:800;letter-spacing:.05em;margin-top:12px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.option{padding:15px;border:1px solid var(--line);border-radius:9px;background:white;cursor:pointer;text-align:left}.option.selected{border:2px solid var(--maroon);background:#fffdf9}.option strong{display:block;color:var(--maroon);font-size:14px}.option span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.time-node{background:#f8f5ee;border-radius:8px;padding:13px 12px;border-top:3px solid var(--gold)}.time-node b{display:block;color:var(--maroon);font-size:12px}.time-node span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.summary{background:#f8f5ee;border-radius:10px;padding:16px}.summary b{color:var(--maroon);font-size:13px}.summary p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.footer{max-width:1120px;margin:0 auto 35px;padding:0 22px;text-align:center;color:#82786d;font-size:11px}.footer strong{color:var(--maroon)}
+/* Interactive front/back selection cards */
+.persona,.choice,.option{
+  display:block;position:relative;width:100%;padding:0;margin:0;
+  perspective:1200px;transform:none!important;overflow:visible;
+  border:0;background:transparent;box-shadow:none!important;
+  cursor:pointer;text-align:left;color:inherit;
+}
+.persona:hover,.choice:hover,.option:hover{transform:none!important;box-shadow:none!important}
+.flip-inner{
+  display:block;position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.2,.75,.25,1);
+}
+.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{
+  display:flex;position:absolute;inset:0;box-sizing:border-box;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:0;border-radius:12px;background:#fff;
+  overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);
+}
+.flip-front{transform:rotateY(0deg);align-items:stretch}
+.flip-back{
+  transform:rotateY(180deg);flex-direction:column;justify-content:flex-start;
+  align-items:stretch;padding:20px;background:#f8f5ee;
+  border:0;border-radius:12px;inset:0;text-align:left;box-shadow:inset 0 0 0 1px #d9cfb7;
+}
+.flip-back .meta{margin-bottom:9px}
+.flip-back strong{font:700 19px/1.2 "Playfair Display",Georgia,serif;color:var(--maroon);display:block;margin:0 0 9px}
+.flip-back p{font-size:13px;color:#62594d;line-height:1.5;margin:0}
+.flip-continue{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;min-height:42px;margin-top:auto;padding:10px 12px;
+  border-radius:6px;background:var(--maroon);color:#fff;
+  font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  cursor:pointer;flex-shrink:0;
+}
+.flip-continue span{font-size:20px;line-height:1;color:#fff}
+.persona{height:286px;min-height:286px}
+.persona .flip-inner{height:286px;min-height:286px}
+.persona .flip-front{display:grid;grid-template-columns:140px minmax(0,1fr);align-items:stretch}
+.persona .flip-front img{display:block;width:140px;height:100%;min-height:0;object-fit:cover;object-position:center top}
+.persona .flip-front .persona-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:16px 18px}
+.persona-copy h3{font:700 22px/1.15 "Playfair Display";color:var(--maroon);margin:5px 0 4px}
+.persona-copy p{font-size:13px;line-height:1.45;color:var(--muted);margin:8px 0 0}
+.persona-foot{font-size:10px;color:var(--maroon);font-weight:800;letter-spacing:.05em;margin-top:12px}
+.persona.selected .flip-front,.choice.selected .flip-front,.option.selected .flip-front{border:2px solid var(--maroon);background:#fffdf9}
+.choice{height:310px;min-height:310px}
+.choice .flip-inner{height:310px;min-height:310px}
+.choice .flip-front{display:flex;gap:16px;padding:18px 16px;align-items:center}
+.choice .flip-front img{display:block;flex:0 0 42%;width:42%;height:100%;min-height:0;object-fit:cover;border-radius:7px}
+.choice .flip-front h3{font:700 19px/1.2 "Playfair Display";color:var(--maroon);margin:3px 0 8px}
+.choice .flip-front p{font-size:13px;line-height:1.55;color:var(--muted);margin:0}
+.choice .flip-front .check{margin-left:auto;color:var(--maroon);font-size:19px;align-self:flex-start;padding:4px;flex-shrink:0}
+.option{height:270px;min-height:270px}
+.option .flip-inner{height:270px;min-height:270px}
+.option .flip-front{padding:24px;flex-direction:column;justify-content:center}
+.option .flip-front strong{display:block;color:var(--maroon);font-size:17px;line-height:1.25}
+.option .flip-front span{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:8px}
+@media(max-width:760px){
+  .persona{height:276px;min-height:276px}
+  .persona .flip-inner{height:276px;min-height:276px}
+  .persona .flip-front{grid-template-columns:112px minmax(0,1fr)}
+  .persona .flip-front img{width:112px}
+  .persona .flip-front .persona-copy{padding:12px}
+  .persona-copy h3{font-size:19px}
+  .persona-copy p{font-size:12px}
+  .choice{height:310px;min-height:310px}
+  .choice .flip-inner{height:310px;min-height:310px}
+  .choice .flip-front img{flex-basis:38%;width:38%;height:100%}
+  .flip-back{padding:14px}
+  .flip-back strong{font-size:17px}
+  .flip-back p{font-size:12px;line-height:1.4}
+  .flip-continue{min-height:38px;font-size:10px;margin-top:auto}
+}
+.hidden{display:none!important}
+
+/* Make the difference between decision points and supporting information obvious */
+#personaChoices::before,
+#interestChoices::before,
+#pivotChoices::before,
+#considerOptions::before,
+#step5>.options::before{
+  content:"MAKE A CHOICE";
+  display:block;grid-column:1/-1;margin:0 0 2px;
+  color:var(--maroon);font-size:10px;font-weight:800;letter-spacing:.14em;
+}
+.path-card,.message-preview,.note,.timeline,.summary-grid{
+  cursor:default;
+}
+.path-card,.message-preview,.note{
+  position:relative;
+}
+.note::before{
+  content:"CAMPAIGN CONTEXT · NOT A SELECTION";
+  display:block;margin:0 0 5px;
+  color:#8d7847;font-size:9px;font-weight:800;letter-spacing:.12em;
+}
+.message-preview::before{
+  content:"EXAMPLE CONTENT · FOR CONTEXT";
+  display:block;margin:0 0 5px;
+  color:#8d7847;font-size:9px;font-weight:800;letter-spacing:.12em;
+}
+.path-card>.meta:first-child{
+  letter-spacing:.13em;
+}
+.persona,.choice,.option{cursor:pointer}
+.persona:focus-visible,.choice:focus-visible,.option:focus-visible{
+  outline:3px solid var(--gold);outline-offset:3px;
+}
+
+@media(max-width:900px){
+  .choices{grid-template-columns:repeat(4,minmax(205px,1fr));overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory}
+  .choices>.choice{scroll-snap-align:start}
+  .options{grid-template-columns:repeat(3,minmax(210px,1fr));overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory}
+  .options>.option{scroll-snap-align:start}
+}
+@media(max-width:760px){
+  .nav{padding:10px 16px}.navnote{display:none}.hero{padding:43px 20px 55px}.content{padding:24px 18px;scroll-margin-top:86px}
+  .personas{grid-template-columns:repeat(2,minmax(260px,1fr));overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory}
+  .personas>.persona{scroll-snap-align:start}
+  .choices{grid-template-columns:repeat(4,minmax(220px,1fr))}
+  .options{grid-template-columns:repeat(3,minmax(220px,1fr))}
+  .summary-grid{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr 1fr}
+  .actions{flex-wrap:wrap}.actions .btn{flex:1}.brand img{width:66px;height:50px}
+}
+
+/* Expandable email creative library */
+.email-nav{color:#8d7847;text-decoration:none;font-weight:800}
+.email-nav:hover{color:var(--maroon)}
+
+
+
+.library-count{white-space:nowrap;border:1px solid #e4dccb;border-radius:99px;padding:7px 11px;color:#8d7847;font-size:10px;font-weight:800;letter-spacing:.12em}
+
+.email-accordion{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.email-accordion[open]{grid-column:1/-1;border-color:#c8b98f;box-shadow:0 8px 24px #26170f0b}
+.email-accordion summary{display:flex;align-items:center;gap:13px;list-style:none;cursor:pointer;padding:15px 16px;min-height:72px}
+.email-accordion summary::-webkit-details-marker{display:none}
+.email-accordion summary:hover{background:#fcfaf6}
+.email-number{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#f5f1e8;color:var(--maroon);font:700 13px "DM Sans"}
+.email-summary-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.email-summary-copy strong{font-size:13px;color:var(--maroon)}
+.email-summary-copy small{font-size:12px;color:var(--muted);white-space:normal}
+.expand-label{color:#8d7847;font-size:10px;font-weight:800;white-space:nowrap}
+.email-accordion[open] .expand-label{font-size:0}
+.email-accordion[open] .expand-label:after{content:"Collapse email −";font-size:10px}
+.email-mock{max-width:680px;margin:0 auto 22px;padding:22px 26px 25px;border-top:1px solid var(--line);color:#49413a;font-size:13px;line-height:1.65}
+.email-mock p{margin:12px 0}
+.email-mock h4{font:700 19px "Playfair Display",Georgia,serif;color:var(--maroon);margin:20px 0 8px}
+.email-mock ul{padding-left:20px;margin:9px 0 15px}
+.email-mock li{padding:3px 0}
+.email-brand{font-size:14px;font-weight:900;letter-spacing:.13em;color:var(--maroon);padding-bottom:13px;border-bottom:3px solid var(--maroon)}
+.email-brand span{display:block;font-size:8px;letter-spacing:.16em;color:#8d7847;margin-top:3px}
+.email-meta{font-size:11px;color:#716d68;padding:12px 0 15px;line-height:1.8}
+.email-meta b{display:inline-block;color:#8d7847;font-size:9px;letter-spacing:.12em;width:90px}
+.email-hero{background:linear-gradient(135deg,#500000,#310000);padding:26px 25px;color:#fff;margin:0 0 17px}
+.email-hero>span{font-size:9px;letter-spacing:.15em;font-weight:800;color:#dfcb91}
+.email-hero h3{font:700 29px/1.13 "Playfair Display",Georgia,serif;margin:9px 0;color:#fff}
+.email-hero p{color:#f1e8df;margin:0}
+.email-experience{padding:12px 14px;margin:9px 0;background:#f8f5ee;border-left:3px solid var(--gold)}
+.email-experience b{font-size:11px;color:var(--maroon);letter-spacing:.05em}
+.email-experience p{margin:4px 0;font-size:12px}
+.email-experience a{font-size:10px;font-weight:900;color:var(--maroon);letter-spacing:.04em}
+.email-signoff{text-align:center;padding:18px 14px;background:#f8f5ee;margin-top:18px}
+.email-signoff h4{margin-top:0}
+.email-signoff p{font-size:12px}
+.email-cta{display:inline-block;background:var(--maroon);color:#fff!important;padding:11px 17px;margin:8px 0;border-radius:3px;font-size:10px;font-weight:900;letter-spacing:.08em;text-decoration:none}
+.email-price{display:flex;justify-content:space-between;gap:14px;padding:9px 11px;border-bottom:1px solid var(--line);font-size:12px}
+.email-price b{color:var(--maroon);white-space:nowrap}
+.email-personalize{background:#f8f5ee;border:1px dashed #b5a36a;padding:12px;font-size:12px}
+.email-personalize b{font-size:9px;letter-spacing:.12em;color:#8d7847}
+
+
+@media(max-width:760px){
+ 
+ .library-count{display:inline-block;margin-bottom:14px}
+ 
+ .email-accordion[open]{grid-column:auto}
+ .email-accordion summary{padding:12px 10px;gap:9px}
+ .email-summary-copy small{font-size:11px}
+ .expand-label{font-size:9px}
+ .email-mock{padding:17px 14px 20px}
+ .email-hero h3{font-size:25px}
+ .email-meta b{width:75px}
+}
+
+
+/* Email previews live beside the journey stage that triggers them. */
+.email-context-label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 8px;color:#8d7847;font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.email-context-label span{font-size:9px;font-weight:600;letter-spacing:.04em;text-transform:none;color:#8a8177}
+.contextual-email{margin:0 0 12px;border-radius:9px}
+.contextual-email summary{min-height:62px;padding:12px 14px}
+.contextual-email .email-mock{margin:0 auto;padding:0 22px 24px;max-width:700px}
+.email-client-bar{height:27px;display:flex;align-items:center;gap:5px;border-bottom:1px solid #eee8df;margin:0 -22px 12px;padding:0 22px;background:#fbfaf8}
+.email-client-bar>span{width:7px;height:7px;border-radius:50%;background:#d8d1c7}
+.email-client-bar small{margin-left:auto;font-size:8px;letter-spacing:.12em;color:#aaa197;font-weight:800}
+.email-brand{padding-top:12px}
+.email-hero{position:relative;isolation:isolate;overflow:hidden;min-height:225px;padding:0;display:flex;align-items:flex-end;background:#390000}
+.email-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.email-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(35,0,0,.91),rgba(55,0,0,.65) 58%,rgba(35,0,0,.18))}
+.email-hero-copy{position:relative;padding:27px 26px;max-width:540px}
+.email-hero h3{font-size:30px;max-width:490px}
+.email-hero p{max-width:470px}
+.email-experience{display:grid;grid-template-columns:1fr;position:relative}
+.email-experience a{margin-top:3px}
+@media(max-width:760px){
+ .email-context-label{align-items:flex-start;flex-direction:column;gap:3px}
+ .contextual-email .email-mock{padding:0 13px 18px}
+ .email-client-bar{margin:0 -13px 10px;padding:0 13px}
+ .email-hero{min-height:195px}
+ .email-hero-copy{padding:20px 17px}
+ .email-hero h3{font-size:25px}
+}
+
+
+
+.contextual-email .email-mock{max-width:640px;background:#fff;padding:0 0 0;margin:12px auto 24px;border:1px solid #ded8d1;box-shadow:0 5px 24px #32200012;font:15px/1.65 Arial,sans-serif;color:#292929;overflow:hidden}.email-mock .email-client-bar{margin:0;padding:0 18px;background:#f1f1f1}.email-mock .email-meta{padding:12px 20px;background:#f7f7f7;border-bottom:1px solid #ddd;font-size:12px}.email-mock .email-brand{text-align:center;padding:16px;border:0}.email-brand img{width:180px;max-height:105px;object-fit:contain;display:block;margin:auto}.email-mock .email-hero{display:block;min-height:0;margin:0;background:#500000}.email-mock .email-hero-img{position:static;display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}.email-mock .email-hero-copy{max-width:none;text-align:center;padding:24px 20px}.email-mock .email-hero-copy span{font-size:11px;letter-spacing:.12em;color:#e9d9b4}.email-mock .email-hero h3{max-width:none;font: bold 30px/1.15 Georgia,serif}.email-mock .email-hero p{max-width:none}.email-mock>p,.email-mock>h4,.email-mock>ul,.email-mock>.email-price,.email-mock>.email-personalize{margin-left:24px;margin-right:24px}.email-mock .email-experience{display:grid;grid-template-columns:36% 1fr;gap:4px 15px;margin:12px 20px;padding:0 12px 0 0;border:1px solid #e3ded8;background:#fff;overflow:hidden}.email-experience img{grid-row:1/4;width:100%;height:100%;min-height:115px;object-fit:cover}.email-experience b{padding-top:12px}.email-experience a{padding-bottom:12px;cursor:pointer}.email-mock .email-cta{font-size:12px;padding:13px 22px;letter-spacing:.04em;border-radius:0}.email-mock .email-signoff{margin:20px 0 0;padding:24px;background:#f5f2ed}.mail-footer{text-align:center;background:#500000;color:#fff;padding:20px 12px;font-size:11px;line-height:1.8}.mail-support{margin:18px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mail-support img{width:100%;aspect-ratio:1.5;object-fit:cover}.mail-support span{font-size:11px;font-weight:bold;display:block;color:#500000}.email-mock [hidden],details[hidden],.email-context-label[hidden]{display:none!important}.choice.selected .check{font-weight:bold}.signal-status{font-size:13px;color:#500000;margin:12px 0}.mail-support button{border:0;background:#f6f2ee;padding:0 0 8px;cursor:pointer}.email-mock a:not([href]){cursor:default}@media(max-width:500px){.email-mock .email-hero h3{font-size:24px}.email-mock>p,.email-mock>h4,.email-mock>ul{margin-left:16px;margin-right:16px}.mail-support{grid-template-columns:1fr}.mail-support button{display:flex;align-items:center;gap:12px}.mail-support img{width:35%}}
+
+
+:root{--cream:#FEF8F0;--maroon:#500000;--deep:#390000;--gold:#B49348;--line:#e3d8ca;--ink:#282321;--muted:#6f6158}body{background:var(--cream)}[hidden],.hidden{display:none!important}header,.nav,.shell,.content,.content+.content{background:var(--cream)}.nav{padding:12px 28px}.brand img{width:100px;height:70px;border-radius:0}.brand span{font-size:24px;line-height:1.1}.brand small{display:block;font:700 10px Arial,sans-serif;letter-spacing:.13em;margin-top:5px;color:#8d7847}.hero{color:var(--maroon);background:none;padding:30px 24px 38px}.hero-inner{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;column-gap:36px;max-width:1120px;position:relative}.hero-inner:after{content:'';grid-column:2;grid-row:1/5;background:url('assets/images/aggieland-campus-walkway.jpg') center/cover;border-radius:20px;height:100%;min-height:290px}.hero .eyebrow,.hero h1,.hero p,.hero-tag{grid-column:1}.hero .eyebrow{color:#8d7847}.hero h1{font:italic 700 clamp(38px,5vw,65px)/1.03 Georgia,serif;margin:12px 0}.hero p{color:var(--ink);max-width:560px;font-size:17px}.hero-tag{color:var(--maroon);background:transparent;border:0;border-top:1px solid var(--gold);padding:15px 0 0;letter-spacing:.05em;font-size:12px}main{margin:0 auto 55px}.shell{border-radius:20px;box-shadow:0 10px 35px #5000000a}.progress{background:#f7eddf;gap:8px;position:sticky;top:0}.progress span{height:auto;min-height:32px;background:transparent;flex:1;border-radius:0;border-bottom:3px solid #d9cbb8;text-align:center;font-size:11px;color:var(--muted);font-weight:700;padding:5px 0}.progress span.active{background:transparent;border-color:var(--maroon);color:var(--maroon)}.content h2{font-family:Georgia,serif;font-weight:700;letter-spacing:-.02em}.content{padding:34px}.btn-primary{border-radius:8px;padding:14px 20px}.btn-secondary{border-radius:8px;background:var(--cream)}.email-accordion{background:#fffaf3;border-radius:12px}.email-accordion summary{padding:16px}.email-summary-copy strong{font-size:15px}.email-summary-copy small{font-size:13px}.approved-mail{max-width:640px;margin:16px auto 24px;background:var(--cream);border:1px solid var(--line);box-shadow:0 8px 30px #5000000e}.mail-art{position:relative}.mail-art>img{display:block;width:100%;height:auto}.mail-hotspot{position:absolute;background:transparent;border:0;cursor:pointer;border-radius:8px}.mail-hotspot:hover,.mail-hotspot:focus-visible{background:#5000000c;outline:2px solid var(--gold);outline-offset:2px}.preview-hint{font-size:12px;color:var(--muted);padding:10px 16px;margin:0;border-top:1px solid var(--line);text-align:center}.contextual-email .email-mock{background:var(--cream)!important}.email-mock .email-hero{background:transparent!important;display:block!important;min-height:0!important;margin:0 20px 16px!important}.email-mock .email-hero-img{position:static!important;width:100%!important;height:auto!important;max-height:270px;object-fit:cover;border-radius:20px!important}.email-mock .email-hero-copy{background:transparent!important;color:var(--maroon)!important;text-align:center;padding:16px 0!important;max-width:none!important}.email-mock .email-hero-copy h3{color:var(--maroon)!important;font:italic bold 32px/1.1 Georgia,serif!important;max-width:none!important}.email-mock .email-hero-copy p,.email-mock .email-hero-copy span{color:var(--maroon)!important;max-width:none!important}.email-mock .email-brand{background:var(--cream)!important;border:none!important}.email-mock .email-brand img{width:160px!important;height:auto!important}.email-mock .mail-support img,.email-mock .email-experience img{border-radius:20px!important}.email-mock .email-cta{border-radius:8px}.consider-focus{margin:16px 20px;padding:16px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);color:var(--maroon);font-weight:700}.choice .flip-front img,.choice>img{border-radius:20px}.path-card,.summary,.note,.time-node{background:#f7eddf!important}.option{font-family:inherit}.option:not(:has(.flip-inner)){border:1px solid var(--line);padding:16px;height:auto;min-height:95px;background:#fffaf3;border-radius:12px}.option:not(:has(.flip-inner)).selected{border:2px solid var(--maroon)}#pivotChoices{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.choice{background:transparent}.email-context-label{color:#8d7847}.footer{color:var(--muted)}
+@media(max-width:760px){.hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:4px}.hero-inner:after{height:190px;min-height:190px;order:-1;margin-bottom:16px}.hero h1{font-size:40px}.hero{padding:18px 18px 28px}.hero p{font-size:15px}.brand span{font-size:20px}.brand img{width:72px;height:50px}.content{padding:22px 15px}.progress{padding:10px 6px;gap:3px}.progress span{font-size:8px;min-width:0;overflow:hidden}.personas,.choices,.options{grid-template-columns:1fr!important;overflow:visible!important}.persona,.persona .flip-inner{height:250px;min-height:250px}.choice{height:auto;min-height:100px}.choice>img{width:115px;height:85px}.option,.option .flip-inner{height:220px;min-height:220px}#pivotChoices{grid-template-columns:1fr 1fr!important}.approved-mail{margin:8px 5px 15px}.expand-label{font-size:9px}.email-summary-copy small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+#step6 .options,#step7 .options{grid-template-columns:repeat(2,minmax(0,1fr))}#step6 .option,#step7 .option{min-height:95px;height:auto}#step6 .option.selected,#step7 .option.selected{border:2px solid var(--maroon)}.content{scroll-margin-top:70px}.progress span[aria-current="step"]{font-weight:800}#ticketPanel label{font-size:13px;font-weight:700;color:var(--maroon)}@media(max-width:760px){.progress span{font-size:8px;min-height:25px}#step6 .options,#step7 .options{grid-template-columns:1fr!important}}
+
+.flip-continue{display:none!important;} .mail-hotspot:focus-visible{outline:3px solid #a77a28;outline-offset:2px;background:rgba(180,130,40,.12);}
+
+
+.contextual-email .email-mock{background:#FEF8F0!important;color:#292321; font:15px/1.6 Arial,sans-serif;max-width:640px;border:1px solid #e3d8ca;border-radius:0;}
+.email-mock .email-meta{background:#f5f1eb;border-bottom:1px solid #ded5c8;padding:14px 20px;line-height:1.65;}
+.email-mock .email-meta b{color:#71613d;width:90px;}
+.email-mock .email-brand{padding:20px 18px 18px!important;}
+.email-mock .email-brand img{width:160px!important;max-height:none!important;height:auto!important;}
+.email-mock .email-brand span{font-size:9px;letter-spacing:.15em;color:#500000;display:flex;align-items:center;justify-content:center;gap:10px;}
+.email-mock .email-brand span:before,.email-mock .email-brand span:after{content:'';height:1px;background:#b49348;flex:1;max-width:70px;}
+.email-mock .email-hero{margin:0 24px 12px!important;}
+.email-mock .email-hero-img{border-radius:20px!important;aspect-ratio:2.25;max-height:none;object-fit:cover;}
+.email-mock .email-hero-copy{display:flex;flex-direction:column;padding:16px 0 4px!important;}
+.email-mock .email-hero-copy h3{order:-1;font:italic 700 clamp(26px,5vw,38px)/1.08 Georgia,serif!important;margin:0 0 12px;letter-spacing:-.025em;}
+.email-mock .email-hero-copy span{display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.12em;font-size:10px;line-height:1.4;}
+.email-mock .email-hero-copy span:before,.email-mock .email-hero-copy span:after{content:'';height:1px;background:#b49348;flex:1;max-width:65px;}
+.email-mock .email-hero-copy p{font:16px/1.45 Arial,sans-serif;margin:12px 0 0;color:#292321!important;}
+.email-mock>p,.email-mock>ul{font-size:14px;margin:12px 24px;}
+.email-mock>h4{font:italic bold 25px/1.15 Georgia,serif;color:#500000;margin:24px 24px 10px;padding-top:14px;border-top:1px solid #b49348;}
+.email-mock .email-signoff{background:transparent;padding:14px 24px 26px;margin:0;}
+.email-mock .email-cta{background:#500000;border-radius:8px!important;padding:12px 24px;font-size:13px;letter-spacing:.06em;cursor:pointer;white-space:normal;max-width:100%;}
+.email-mock .mail-support{gap:12px;margin:20px 24px;}
+.email-mock .mail-support button{background:none;text-align:left;padding:0;}
+.email-mock .mail-support img{border-radius:20px!important;aspect-ratio:1.7;}
+.email-mock .mail-support span{font:bold 15px/1.2 Georgia,serif;margin-top:6px;}
+.email-mock .editorial-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 24px 8px;padding-top:15px;border-top:1px solid #b49348;}
+.email-mock .editorial-pair figure{margin:0;min-width:0;}
+.email-mock .editorial-pair img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:20px;}
+.email-mock .editorial-pair figcaption{font:bold 16px/1.2 Georgia,serif;color:#500000;margin:8px 0;}
+.email-mock .email-personalize{border:1px solid #b49348;background:#f8eddf;border-radius:8px;padding:14px 18px;}
+.email-mock .consider-focus{font-weight:400;font-size:15px;margin:14px 24px;background:#f8eddf;border:0;border-left:3px solid #b49348;}
+.email-mock .email-price{padding:11px 0;}
+.email-mock .mail-footer{padding:15px 12px;background:#500000;font-size:11px;}
+@media(max-width:500px){.email-mock .email-hero{margin:0 14px 10px!important}.email-mock .editorial-pair{margin:16px 14px;gap:10px}.email-mock .editorial-pair figcaption{font-size:13px}.email-mock .email-brand img{width:130px!important}.email-mock .email-meta{font-size:11px;padding:10px 12px}.email-mock .email-meta b{width:75px}.email-mock .mail-support{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 14px}.email-mock .mail-support button{display:block}.email-mock .mail-support img{width:100%}.email-mock .mail-support span{font-size:12px}.email-mock .email-hero-copy p{font-size:14px}.email-mock>p,.email-mock>ul,.email-mock>h4{margin-left:14px;margin-right:14px}}
+
+
+:root{--cream:#FEF8F0;--line:#e5dacf;--gold:#a58a4a}body{background:#FEF8F0;font-family:Arial,sans-serif;color:#302925}button,input,select{font-family:inherit} .topline{letter-spacing:.12em} header{background:#FEF8F0}.brand img{width:124px;height:82px}.nav{padding:8px 24px}.hero{padding:72px 24px 88px;background:#FEF8F0}.hero h1{font:800 clamp(38px,5.8vw,68px)/1.05 "DM Sans",Arial,sans-serif!important;letter-spacing:-.045em}.hero p{font-size:18px}.hero-tag{border-radius:6px}main{margin:32px auto 64px;max-width:1160px}.shell{background:transparent;border:0;box-shadow:none;overflow:visible;border-radius:0;padding-left:58px;position:relative}.shell:before{content:'';position:absolute;left:20px;top:28px;bottom:28px;width:2px;background:#d8c5a7}.content{position:relative;background:white!important;border:1px solid var(--line)!important;border-radius:16px;margin:0 0 26px;padding:32px 34px!important;scroll-margin-top:24px;box-shadow:0 6px 24px #50000008;overflow:visible}.content.hidden{display:none!important}.content:before{content:attr(data-stage);position:absolute;left:-58px;top:30px;width:40px;height:40px;display:grid;place-items:center;border:2px solid #c4aa79;background:#FEF8F0;color:#500000;font-size:14px;font-weight:800;border-radius:50%;z-index:2}.content.current-stage:before{background:#500000;color:white;border-color:#500000;box-shadow:0 0 0 5px #e9dac8}.content.completed-stage:before{background:#500000;color:white;border-color:#500000}.content.current-stage{border-color:#b99a68!important}.step-label{color:#876c38;font-size:12px;letter-spacing:.09em}.content h2,.content h3,.path-card h3,.persona-copy h3,.choice h3,.message-preview h4{font-family:Arial,sans-serif!important;letter-spacing:-.025em}.content h2{font-size:clamp(25px,3vw,37px);font-weight:800;line-height:1.15}.lead{font-size:15px;line-height:1.65}.persona,.choice,.option{height:auto!important;min-height:0!important;border:1px solid var(--line)!important;border-radius:16px!important;background:#FEF8F0!important;box-shadow:none!important;overflow:hidden!important;display:block!important;padding:16px!important;transition:border-color .15s,background .15s!important}.persona.selected,.choice.selected,.option.selected{border:2px solid #500000!important;background:#f7eadd!important}.persona:hover,.choice:hover,.option:hover{border-color:#a58a4a!important;background:#f9eee2!important}.personas{gap:20px}.persona img{width:100%!important;height:260px!important;min-height:0!important;object-fit:cover;object-position:center 30%;border-radius:20px!important;display:block}.persona-copy{padding:15px 2px 2px!important}.persona-copy h3{font-size:27px!important}.persona-copy p{font-size:14px!important}.persona-foot{font-size:12px!important}.choices{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}.choice{position:relative}.choice img{width:100%!important;height:auto!important;aspect-ratio:2/1;min-height:0!important;object-fit:cover;border-radius:20px!important;display:block;margin-bottom:12px}.choice h3{font-size:20px!important;padding-right:24px}.choice p{font-size:14px!important}.choice .check{position:absolute;right:16px;bottom:20px}.options{gap:12px}.option strong{font-size:15px}.option span{font-size:13px}.btn{border-radius:8px;padding:12px 20px}.email-accordion{border-radius:14px!important;border:1px solid #dfd3c4!important;box-shadow:none!important;margin:18px 0!important}.email-accordion summary{padding:18px!important;gap:12px!important;background:#f9f5ef!important;min-height:78px!important}.email-summary-copy{display:flex!important;flex-direction:column;gap:4px}.inbox-sender{font-size:11px;color:#70634f;font-weight:600}.email-summary-copy strong{font-size:12px!important;color:#876c38!important;font-family:inherit!important}.email-summary-copy small{font-size:16px!important;color:#500000!important;font-weight:700}.expand-label{font-size:12px!important;white-space:nowrap}.strategy-note{margin:18px 0;border:1px solid var(--line);border-radius:10px;background:#faf6ee}.strategy-note summary{padding:12px 16px;color:#500000;font-weight:700;cursor:pointer;font-size:13px}.strategy-note .note{margin:0;border:0;background:transparent;padding:0 16px 16px}.journey-identity{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 16px;background:#f4e9db;border:1px solid #e4d4bf;border-radius:12px}.journey-identity[hidden]{display:none}.journey-identity img{width:44px;height:44px;object-fit:cover;border-radius:50%}.journey-identity strong,.journey-identity small{display:block}.journey-identity small{font-size:12px;color:#776658}.event-banner{width:100%;height:230px;object-fit:cover;border-radius:20px;margin:16px 0}.journey-recap{list-style:none;margin:24px 0;padding:0 0 0 20px;border-left:2px solid #bca173}.journey-recap li{position:relative;margin:0 0 18px;padding-left:12px}.journey-recap li:before{content:'';position:absolute;left:-27px;top:8px;width:12px;height:12px;border-radius:50%;background:#500000}.journey-recap strong,.journey-recap span{display:block}.journey-recap strong{color:#500000}.journey-recap span{font-size:14px;color:#655b53}.email-mock .email-hero-copy h3,.email-mock>h4,.email-mock .mail-support span,.email-mock .editorial-pair figcaption{font-family:Georgia,serif!important;letter-spacing:normal}.email-mock .email-hero-copy h3{font-size:clamp(26px,5vw,38px)!important}.email-mock .email-meta{font-family:Arial,sans-serif}.email-mock .email-hero-img,.email-mock .editorial-pair img,.email-mock .mail-support img{border-radius:20px!important}.content [hidden]{display:none!important}.mail-hotspot:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b49348;outline-offset:3px} @media(max-width:760px){main{padding:0 12px;margin-top:20px}.shell{padding-left:30px}.shell:before{left:9px}.content{padding:20px 14px!important;margin-bottom:20px}.content:before{left:-31px;top:22px;width:23px;height:23px;font-size:11px}.personas{grid-template-columns:1fr}.persona img{height:220px!important}.choices{gap:9px!important}.choice{padding:9px!important}.choice h3{font-size:15px!important}.choice p{font-size:12px!important}.choice .check{right:8px;bottom:10px}.email-accordion summary{padding:12px!important}.email-summary-copy small{font-size:13px!important}.expand-label{font-size:10px!important}.hero{padding:45px 20px 50px}.hero p{font-size:16px}.nav{padding:6px 15px}.event-banner{height:150px}.options{grid-template-columns:1fr!important}.summary-grid{grid-template-columns:1fr!important}} @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* V8.1: preserve portrait scale and show embedded tagline. */ .persona > img{object-position:center top!important;}
+.persona > img{height:auto!important;aspect-ratio:1.12!important;object-fit:cover!important;object-position:center top!important}.personas{overflow:visible!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.email-summary-copy .inbox-preheader{font-size:13px!important;color:#70634f!important;font-weight:400;line-height:1.45}.email-accordion .expand-label:after{content:none!important}.decision-locked:not(.selected){opacity:.55;cursor:default!important}.decision-locked{pointer-events:none!important}.decision-locked.selected{opacity:1}.mail-hotspot.decision-locked{opacity:0!important}@media(max-width:760px){.personas{grid-template-columns:1fr!important}.persona > img{aspect-ratio:1.12!important}.email-summary-copy .inbox-preheader{font-size:12px!important}}
+
+/* V8.4 — presentation hierarchy */
+.journey-guide{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:0 0 32px 58px;padding:30px 34px;background:#fff;border:1px solid #e5dacf;border-top:4px solid #a58a4a;border-radius:16px;box-shadow:0 6px 24px #50000008}
+.guide-kicker{font-size:11px;letter-spacing:.12em;font-weight:800;color:#876c38}.journey-guide h2{font:800 30px/1.15 "DM Sans",Arial,sans-serif;color:#500000;margin:9px 0 12px;letter-spacing:-.035em}.journey-guide p{margin:0;font-size:15px;line-height:1.65;color:#655b53}.guide-steps{border-left:1px solid #e5dacf;padding-left:28px}.guide-steps h3{font-size:17px;color:#500000;margin:0 0 10px}.guide-steps ol{padding-left:20px;margin:0 0 12px;font-size:14px;line-height:1.65}.guide-steps li{padding-left:5px;margin-bottom:6px}.guide-steps li::marker{color:#500000;font-weight:800}.guide-steps p{font-size:12px}
+.content .email-accordion{background:#fff!important;border:1px solid #cfd4db!important;box-shadow:0 2px 6px #20252c09!important;margin:22px 0!important;border-radius:12px!important}.content .email-accordion summary{background:#f3f5f8!important;padding:19px 20px!important;gap:15px!important;min-height:94px!important;align-items:center!important}.content .email-accordion summary:hover{background:#e9edf3!important}.content .email-accordion[open] summary{border-bottom:1px solid #cfd4db!important}.inbox-avatar{width:42px;height:42px;background:#500000;color:#fff;display:grid;place-items:center;border-radius:50%;flex:none}.inbox-avatar svg{width:23px;height:23px}.email-summary-copy{gap:2px!important;flex:1;min-width:0}.email-summary-copy .inbox-sender{font-size:13px!important;color:#343c46!important;font-weight:600!important}.email-summary-copy small{font-size:16px!important;color:#1e242c!important;font-weight:800!important;line-height:1.4}.email-summary-copy .inbox-preheader{font-size:13px!important;color:#596371!important;line-height:1.45}.email-accordion .expand-label{color:#500000!important;font-weight:700!important;font-size:12px!important;white-space:nowrap;border:1px solid #cbd0d8;border-radius:6px;padding:7px 10px;background:white;flex:none}.email-accordion[open] .expand-label:after{content:none!important}
+.content .decision-panel{background:#f6eadd!important;border:1px solid #d5bba4!important;border-left:4px solid #500000!important;border-radius:12px!important;padding:20px!important;margin:22px 0!important;box-shadow:none!important}.decision-eyebrow{display:inline-block;background:#500000;color:#fff;border-radius:4px;padding:5px 9px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}.decision-panel .choice,.decision-panel .persona,.decision-panel .option{background:#fff!important;border:1px solid #cbb8a5!important}.decision-panel .choice:hover:not(:disabled),.decision-panel .persona:hover:not(:disabled),.decision-panel .option:hover:not(:disabled){border-color:#500000!important;background:#fff8ef!important;box-shadow:0 0 0 1px #500000!important}.decision-panel .selected{border:2px solid #500000!important;background:#fff6ea!important}.decision-panel .decision-primary{margin-top:16px}.decision-panel:has(button.decision-locked):not(:has(button:not(.decision-locked):not([hidden]))){border-left-color:#a58a4a!important;background:#f8f4ef!important}.decision-panel:has(button.decision-locked):not(:has(button:not(.decision-locked):not([hidden]))) .decision-eyebrow{background:#74634d}
+#personaChoices::before,#interestChoices::before,#pivotChoices::before,#considerOptions::before,#step5>.options::before,.note::before,.message-preview::before,.path-card::before{content:none!important;display:none!important}.content .context-panel{border:0!important;border-left:3px solid #a58a4a!important;background:#faf8f4!important;border-radius:0 8px 8px 0!important;padding:16px 20px!important;box-shadow:none!important}.content .context-panel .meta{font-size:10px}.content .strategy-note{background:transparent!important;border:0!important;border-top:1px dashed #d8cabb!important;border-radius:0!important;margin:24px 0 0!important}.strategy-note summary{padding:12px 0!important;color:#74634d!important}.strategy-note .note{padding:0 0 12px!important}.content .actions{margin-top:16px}.content .lead{margin-bottom:24px}
+@media(max-width:760px){.journey-guide{grid-template-columns:1fr;gap:18px;margin:0 0 22px 30px;padding:20px 16px}.guide-steps{border-left:0;border-top:1px solid #e5dacf;padding:16px 0 0}.journey-guide h2{font-size:25px}.content .email-accordion summary{padding:12px!important;gap:9px!important;flex-wrap:wrap}.inbox-avatar{width:30px;height:30px;align-self:flex-start}.inbox-avatar svg{width:17px;height:17px}.email-summary-copy{flex-basis:calc(100% - 40px)}.email-summary-copy small{font-size:14px!important}.email-summary-copy .inbox-preheader{font-size:12px!important}.email-accordion .expand-label{margin-left:39px;font-size:11px!important}.content .decision-panel{padding:12px!important}.decision-panel .choices{grid-template-columns:1fr!important}}
+
+
+/* V8.5 — persona profile cards, readable strategy notes and horizontal recap */
+.persona-card{min-width:0;display:flex;flex-direction:column;gap:12px;perspective:1400px}.persona-card .persona{width:100%;height:100%!important;padding:0!important;overflow:visible!important;min-height:0!important;text-align:left;display:grid!important;grid-template-columns:minmax(0,1fr)!important;flex:1;perspective:1400px;background:transparent!important;border:0!important}.persona-card .persona:hover:not(:disabled){box-shadow:none!important;background:transparent!important}.profile-inner{display:grid;grid-template-areas:"face";transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.25,1);min-width:0;min-height:100%}.profile-front,.profile-back{grid-area:face;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid #cbb8a5;border-radius:16px;padding:16px;background:white;min-width:0;overflow:hidden}.profile-front{transform:rotateY(0deg)}.profile-back{transform:rotateY(180deg);background:#fffaf4;border-color:#b49348;padding:24px;gap:12px}.persona.profile-flipped .profile-inner{transform:rotateY(180deg)}.profile-front>img{width:100%!important;height:auto!important;aspect-ratio:1.12!important;object-fit:cover!important;object-position:center top!important;border-radius:20px!important}.profile-front .persona-copy{display:block}.profile-kicker{font-size:11px;color:#886b36;font-weight:800;letter-spacing:.1em}.profile-name{font-size:28px;font-weight:800;color:#500000;line-height:1.1}.profile-meta{font-size:12px;font-weight:700;color:#78633e}.profile-role{font-size:15px;font-weight:700;color:#500000;padding:10px 0;border-bottom:1px solid #e4d3bd}.profile-stat{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.5;color:#564c44}.profile-stat b{font-size:12px;color:#500000;letter-spacing:.06em;text-transform:uppercase}.profile-return{font-size:12px;font-weight:800;color:#500000;margin-top:auto;padding-top:10px}.persona-confirm{width:100%;justify-content:center;text-align:center}.persona-card .persona.selected .profile-front,.persona-card .persona.selected .profile-back{border:2px solid #500000}.persona-card .persona:focus-visible{outline:3px solid #b49348!important;outline-offset:4px}.persona-confirm.decision-locked{opacity:.7}.persona-card:has(.persona.selected) .persona-confirm{opacity:1}
+.content .strategy-note{border:1px solid #d8c9ae!important;border-left:3px solid #b49348!important;background:#fcf9f2!important;border-radius:10px!important;margin:18px 0 20px!important;overflow:visible!important}.content .strategy-note summary{padding:13px 17px!important;color:#684d23!important;font-weight:800!important;list-style:none!important;display:flex!important;align-items:center;gap:9px;cursor:pointer}.strategy-note summary::-webkit-details-marker{display:none}.strategy-note summary:before{content:'✦';color:#98743c;font-size:17px}.strategy-note summary:after{content:'＋';margin-left:auto;font-size:17px;color:#684d23}.strategy-note[open] summary:after{content:'−'}.strategy-note summary:focus-visible{outline:2px solid #a58a4a;outline-offset:2px;border-radius:8px}.content .strategy-note .note{margin:0!important;background:transparent!important;border:0!important;padding:0 17px 15px!important;font-size:14px;line-height:1.6;color:#51463d}
+#step9 .journey-recap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;padding:0;border:0;margin:30px 0 32px;counter-reset:journey}.journey-recap li{position:relative;min-width:0;margin:0;padding:14px 11px 16px;background:#fffaf4;border:1px solid #e0cfbb;border-top:3px solid #500000;border-radius:10px;counter-increment:journey}.journey-recap li:before{position:static;display:grid;place-items:center;content:counter(journey);height:25px;width:25px;background:#500000;color:#fff;font-size:12px;font-weight:800;border-radius:50%;margin-bottom:10px}.journey-recap li:not(:last-child):after{content:'→';position:absolute;right:-22px;top:45%;font-size:22px;font-weight:700;color:#a58a4a}.journey-recap strong{font-size:15px;line-height:1.3;margin-bottom:6px}.journey-recap span{font-size:13px;line-height:1.45;overflow-wrap:anywhere}.content #journeyRecap+ .summary-grid{gap:18px;margin:20px 0 28px}.content #journeyRecap+ .summary-grid .summary{background:#fff!important;border:1px solid #e0d0bf;border-left:4px solid #500000;border-radius:12px;padding:22px 24px;box-shadow:0 4px 14px #5000000b}.content #journeyRecap+ .summary-grid .summary b{font-size:18px;line-height:1.3;display:block}.content #journeyRecap+ .summary-grid .summary p{font-size:15px;line-height:1.6;margin:9px 0 0}
+.email-mock .email-meta{background:#f2efeb!important;border-bottom:1px solid #d9cfc2!important;padding:15px 16px!important;font:13px/1.9 Arial,sans-serif!important;color:#322c27!important}.email-mock .email-meta b{color:#500000!important;font:700 12px/1.9 Arial,sans-serif!important;letter-spacing:0!important;width:90px!important}.email-mock .email-meta b:after{content:' ';}
+@media(max-width:1050px){#step9 .journey-recap{grid-template-columns:repeat(3,minmax(0,1fr))}.journey-recap li:nth-child(3):after{content:'↓';right:10px;top:auto;bottom:-26px}}
+@media(max-width:600px){#step9 .journey-recap{grid-template-columns:1fr;gap:18px}.journey-recap li:not(:last-child):after,.journey-recap li:nth-child(3):after{content:'↓';top:auto;right:50%;bottom:-23px}.profile-back{padding:18px}.content #journeyRecap+ .summary-grid .summary{padding:16px}.profile-name{font-size:24px}.email-mock .email-meta{font-size:11px!important}.email-mock .email-meta b{width:72px!important;font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){.profile-inner{transition:none}}
+
+/* V8.6: shared email metadata */
+.approved-mail .email-meta,.email-mock .email-meta{box-sizing:border-box;background:#f2efeb!important;border-bottom:1px solid #d9cfc2!important;padding:15px 16px!important;font:13px/1.9 Arial,sans-serif!important;color:#322c27!important;letter-spacing:0!important;}
+.approved-mail .email-meta b,.email-mock .email-meta b{display:inline-block;color:#500000!important;font:700 12px/1.9 Arial,sans-serif!important;letter-spacing:0!important;width:90px!important;}
+.approved-mail .email-meta b:after{content:' ';}
+@media(max-width:600px){.approved-mail .email-meta,.email-mock .email-meta{font-size:11px!important}.approved-mail .email-meta b,.email-mock .email-meta b{width:72px!important;font-size:10px!important}}
+
+/* V8.9: readable recap only */
+#step9 .journey-recap{gap:22px;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;margin:24px 0 32px}
+#step9 .journey-recap li{padding:17px 13px;background:#fef8f0;min-height:145px}
+#step9 .journey-recap strong{font-size:17px;margin:0 0 8px;line-height:1.3}
+#step9 .journey-recap span{font-size:15px;line-height:1.5;overflow-wrap:break-word;color:#443b35}
+#step9 .summary-grid .summary{padding:24px!important;background:#fef8f0!important}
+#step9 .summary-grid .summary b{font-size:20px!important}
+#step9 .summary-grid .summary p{font-size:16px!important;line-height:1.65!important;color:#443b35!important}
+#step9 .recap-heading{font-size:22px;color:#500000;margin:30px 0 12px;font-weight:750}
+#step9 .recap-outcome{background:#500000;color:white;padding:18px 22px;border-radius:12px;font-size:18px;line-height:1.55;margin:18px 0 28px}
+#step9 .recap-outcome strong{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#f2dfb6;margin-bottom:5px}
+@media(max-width:1150px){#step9 .journey-recap{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px}#step9 .journey-recap li:nth-child(3):after{content:'↓';right:10px;top:auto;bottom:-29px}}
+@media(max-width:650px){#step9 .journey-recap{grid-template-columns:1fr;gap:24px}#step9 .journey-recap li{min-height:0}#step9 .journey-recap li:not(:last-child):after{content:'↓';right:50%;top:auto;bottom:-26px}#step9 .summary-grid{grid-template-columns:1fr}}
+</style><style>
+/* V9: journey companion and accessible email inspection; original creative unchanged. */
+.shell{overflow:visible}.journey-identity{position:sticky;top:8px;z-index:20;box-shadow:0 5px 18px #50000014;background:#fef8f0;min-height:64px;margin-bottom:16px}.journey-identity .companion-current{font-size:14px;color:#500000;font-weight:700;margin-left:auto}.journey-identity button,.email-enlarge,.email-view-close{border:1px solid #a58a4a;border-radius:8px;padding:8px 12px;background:white;color:#500000;font:700 13px Arial,sans-serif;cursor:pointer}.content{scroll-margin-top:100px}.email-enlarge{display:block;margin:12px auto}.mail-hotspot:not(.decision-locked):hover,.mail-hotspot:not(.decision-locked):focus-visible{outline:3px solid #a58a4a;outline-offset:-2px;background:#a58a4a18}.email-view-dialog{border:1px solid #e3d8ca;border-radius:16px;background:#fef8f0;max-width:min(960px,96vw);width:960px;max-height:94vh;padding:0;overflow:auto;color:#302925}.email-view-dialog::backdrop{background:#221715b8}.email-view-toolbar{position:sticky;top:0;background:#fef8f0;border-bottom:1px solid #e3d8ca;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:1}.email-view-content{padding:12px 20px 24px}.email-view-content .approved-mail,.email-view-content .email-mock{margin:0 auto;max-width:820px;width:100%}.email-view-content img{max-width:100%;height:auto}.email-view-content .mail-art{max-width:none;width:100%}.email-view-content .mail-hotspot{display:none}.email-view-content .email-cta,.email-view-content [data-pivot]{pointer-events:none;cursor:default}.email-view-dialog .email-meta{overflow-wrap:anywhere}.email-view-toolbar span{font-weight:700;color:#500000}.email-view-dialog .email-mock{box-shadow:none}@media(max-width:760px){.journey-identity{position:static;flex-wrap:wrap;gap:8px}.journey-identity .companion-current{margin-left:0}.journey-identity button{margin-left:auto}.content{scroll-margin-top:12px}.email-view-content{padding:8px}.email-view-dialog{max-width:98vw}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
+<body>
+<div class="topline">THE ASSOCIATION OF FORMER STUDENTS · TEXAS A&amp;M UNIVERSITY</div>
+<header><div class="nav">
+<div class="brand"><img alt="Howdy &amp; Connect logo" decoding="async" src="assets/images/howdy-connect-logo.webp"/></div>
+<a class="navnote email-nav" href="#step1">Choose your adventurer ↓</a>
+</div></header>
+<section class="hero"><div class="hero-inner">
+<div class="eyebrow">THE ASSOCIATION OF FORMER STUDENTS</div>
+<h1>One day. Four ways to connect.</h1>
+<p>Follow a former student from their first invitation to their next Aggie connection.</p>
+<div class="hero-tag">Saturday, June 19, 2027 • College Station, Texas</div>
+</div></section>
+<main><aside aria-label="How to use this experience" class="journey-guide"><div class="guide-intro"><span class="guide-kicker">INTERACTIVE CAMPAIGN DEMONSTRATION</span><h2>Step into the Aggie Network.</h2><p>Howdy &amp; Connect brings former students together for networking, shared traditions, golf and family activities. Explore how one event can inspire different reasons to return through a personalized email journey.</p></div><div class="guide-steps"><h3>How to explore</h3><ol><li><b>Choose your adventurer.</b> Flip either profile to learn more, then confirm Anna or Justin.</li><li><b>Open the emails.</b> See the messages they receive along the way.</li><li><b>Make one choice at each decision.</b> After choosing your adventurer, click a response or email CTA to advance automatically.</li></ol><p>Expand “Behind the strategy” for the marketing rationale. Review earlier steps anytime; restart to explore a different path.</p></div></aside><div class="shell"><div class="journey-identity" hidden="" id="journeyIdentity"><img alt="" decoding="async" loading="lazy"/><div><strong></strong><small></small></div><span aria-live="polite" class="companion-current"></span><button aria-label="Jump to current journey stage" id="jumpCurrent" type="button">Current stage ↓</button></div>
+<section class="content" data-stage="1" id="step1">
+<div class="step-label">Choose your adventurer</div>
+<h2>Every Aggie has a different reason to come back.</h2>
+<p class="lead">Two former students. Two different lives. Flip either profile to learn more, then confirm whose journey you want to follow.</p>
+<details class="strategy-note"><summary>Behind the strategy</summary><div class="note"><strong>Why use two personas?</strong> Anna and Justin represent different circumstances that may affect how they view the same event. Both can explore any of the four experiences. Their profiles help us picture the audience, but their choices, not their demographics alone, determine which follow-up message they see.</div></details><div class="decision-panel"><div class="decision-eyebrow">Explore profiles · Confirm one adventurer</div><div class="personas">
+<div class="persona-card"><button aria-controls="profile-anna" aria-expanded="false" aria-label="View Anna Lee profile" class="persona" data-persona="anna" type="button"><span class="profile-inner"><span class="profile-front">
+<img alt="Anna Lee persona" decoding="async" src="assets/anna-lee.webp"/>
+<div class="persona-copy"><div class="meta">22 · Austin, TX · Class of 2026</div><h3>Anna Lee</h3><p>Recently relocated, starting her career, and looking to build connections and find her place in a new city.</p><div class="persona-foot">VIEW PROFILE ↻</div></div>
+</span><span aria-hidden="true" class="profile-back" id="profile-anna"><span class="profile-kicker">FORMER STUDENT PROFILE</span><span class="profile-name">Anna Lee</span><span class="profile-meta">22 · Austin, TX · Class of 2026</span><span class="profile-role">Early-career professional</span><span class="profile-stat"><b>Background</b><span>Recently relocated to Austin and looking to establish a professional and social network.</span></span><span class="profile-stat"><b>Motivations</b><span>Career development · Local community · Meaningful connections</span></span><span class="profile-stat"><b>Considerations</b><span>Balances a selective budget with limited free time. Looks for experiences that help her build a network and feel at home in Austin.</span></span><span class="profile-return">↻ Return to portrait</span></span></span></button><button class="btn btn-primary persona-confirm" data-confirm-persona="anna" type="button">Follow Anna’s adventure →</button></div>
+<div class="persona-card"><button aria-controls="profile-justin" aria-expanded="false" aria-label="View Justin Watt profile" class="persona" data-persona="justin" type="button"><span class="profile-inner"><span class="profile-front">
+<img alt="Justin Watt persona" decoding="async" src="assets/justin-watt.webp"/>
+<div class="persona-copy"><div class="meta">37 · Houston, TX · Class of 2012</div><h3>Justin Watt</h3><p>Established career, wife and two elementary-aged children. He wants to reconnect with A&amp;M while balancing work and family commitments.</p><div class="persona-foot">VIEW PROFILE ↻</div></div>
+</span><span aria-hidden="true" class="profile-back" id="profile-justin"><span class="profile-kicker">FORMER STUDENT PROFILE</span><span class="profile-name">Justin Watt</span><span class="profile-meta">37 · Houston, TX · Class of 2012</span><span class="profile-role">Established professional and parent</span><span class="profile-stat"><b>Background</b><span>Lives in Houston with his wife and two elementary-aged children. Values his Aggie connection.</span></span><span class="profile-stat"><b>Motivations</b><span>Reconnect with Aggies · Professional value · Family experience</span></span><span class="profile-stat"><b>Considerations</b><span>Coordinates work, travel and family schedules. Values a well-planned day that makes the trip to Aggieland worthwhile.</span></span><span class="profile-return">↻ Return to portrait</span></span></span></button><button class="btn btn-primary persona-confirm" data-confirm-persona="justin" type="button">Follow Justin’s adventure →</button></div>
+</div></div>
+<div class="actions"></div>
+<button class="btn btn-primary" disabled="" hidden="" id="toStep2" style="display:none!important" type="button">Continue</button></section>
+<section class="content hidden" data-stage="2" id="step2">
+<div class="step-label">Awareness email</div>
+<h2>The invitation arrives. What catches their eye?</h2>
+<p class="lead">Anna and Justin receive the same invitation. Click an experience below or directly in the invitation to see the personalized follow-up. Choose one experience to advance to the follow-up.</p>
+<details class="email-accordion contextual-email" id="email-1">
+<summary><span aria-hidden="true" class="inbox-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3.5 7 8.5 6 8.5-6"></path></svg></span><span class="email-summary-copy"><span class="inbox-sender">The Association of Former Students</span><small>Your next Aggieland day is waiting.</small></span><span class="expand-label">View email</span></summary>
+<article class="approved-mail"><div class="email-meta approved-meta"></div><div class="mail-art"><img alt="Initial invitation" decoding="async" loading="lazy" src="assets/emails/01_Initial_Invitation.png"/><button aria-label="Explore luncheon" class="mail-hotspot" data-mail-interest="luncheon" style="left:4%;top:49.25204%;width:45%;height:18.52193%"></button><button aria-label="Explore golf" class="mail-hotspot" data-mail-interest="golf" style="left:51%;top:49.25204%;width:45%;height:18.52193%"></button><button aria-label="Explore market" class="mail-hotspot" data-mail-interest="market" style="left:4%;top:67.98810%;width:45%;height:18.30781%"></button><button aria-label="Explore minnow" class="mail-hotspot" data-mail-interest="minnow" style="left:51%;top:67.98810%;width:45%;height:18.30781%"></button><a aria-label="Explore the event" class="mail-hotspot" href="#interestChoices" style="left:32%;top:39.83048%;width:37%;height:4.49665%"></a><a aria-label="Explore Howdy and Connect" class="mail-hotspot" href="#interestChoices" style="left:28%;top:90.36431%;width:44%;height:5.13903%"></a></div><p class="preview-hint">Select an experience directly in the invitation, or use the choices below.</p></article>
+</details>
+<details class="strategy-note"><summary>Behind the strategy</summary><div class="note"><strong>Why start with the same email?</strong> Everyone receives an invitation that introduces all four experiences. Each experience has its own link, so The Association can see which one someone chooses to explore. That click helps decide what to feature in the next email. It does not mean they plan to attend, and not clicking does not necessarily mean they are uninterested.</div></details><div class="decision-panel"><div class="decision-eyebrow">Your choice · Select one</div><div class="choices" id="interestChoices">
+<button class="choice" data-interest="luncheon"><img alt="" decoding="async" loading="lazy" src="assets/images/shared-luncheon-keynote.jpg"/><div><h3>Shared Luncheon &amp; Keynote</h3><p>A table worth coming back to.</p></div><span class="check">＋</span></button>
+<button class="choice" data-interest="golf"><img alt="" decoding="async" loading="lazy" src="assets/images/aggie-golf-tournament.jpg"/><div><h3>Aggie Golf Tournament</h3><p>A little friendly competition goes a long way.</p></div><span class="check">＋</span></button>
+<button class="choice" data-interest="market"><img alt="" decoding="async" loading="lazy" src="assets/images/aggie-business-market.jpg"/><div><h3>Aggie Career &amp; Business Market</h3><p>Discover what Aggies are building.</p></div><span class="check">＋</span></button>
+<button class="choice" data-interest="minnow"><img alt="" decoding="async" loading="lazy" src="assets/images/minnow-camp-family-activities.jpg"/><div><h3>Minnow Camp</h3><p>A day for the next generation, too.</p></div><span class="check">＋</span></button>
+</div></div>
+<div class="actions"><button class="btn btn-secondary" data-back="step1">↑ Previous section</button></div>
+<button class="btn btn-primary" disabled="" hidden="" id="toStep3" style="display:none!important" type="button">Continue to personalized follow-up →</button></section>
+<section class="content hidden" data-stage="3" id="step3">
+<div class="step-label">Interest follow-up</div>
+<h2 id="followTitle">A new message. A little more personal.</h2>
+<p class="lead" id="followIntro"></p>
+<div class="path-card context-panel">
+<div class="meta">Primary message emphasis</div>
+<h3 id="heroInterest"></h3>
+<p id="heroReason"></p>
+</div>
+<details class="email-accordion contextual-email" id="email-interest">
+<summary><span aria-hidden="true" class="inbox-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3.5 7 8.5 6 8.5-6"></path></svg></span><span class="email-summary-copy"><span class="inbox-sender">The Association of Former Students</span><small id="dynamicSubject">Your next Aggie connection could be waiting.</small></span><span class="expand-label">View email</span></summary>
+<article class="approved-mail" hidden="" id="approvedFollow"><div class="email-meta approved-meta"></div><div class="mail-art"><img alt="Personalized email" decoding="async" id="approvedFollowImage" loading="lazy"/></div><p class="preview-hint">Choose an experience or the main CTA to continue.</p></article><article class="email-mock">
+<div class="email-meta" id="dynamicMeta"><b>SUBJECT</b>Your next Aggie connection could be waiting.<br/><b>PREHEADER</b>Meet the people and businesses making things happen across the Aggie Network.</div><div class="email-brand"><img alt="Howdy &amp; Connect" decoding="async" loading="lazy" src="assets/images/howdy-connect-logo.webp"/><span>THE ASSOCIATION OF FORMER STUDENTS</span></div>
+<div class="email-hero">
+<img alt="" class="email-hero-img" decoding="async" id="dynamicImage" loading="lazy" src="assets/images/aggie-business-market.jpg"/>
+<div class="email-hero-copy"><span id="dynamicKicker">CAREER &amp; BUSINESS MARKET</span><h3 id="emailHeadline">Big things happen when Aggies connect.</h3><p id="dynamicTag">Discover what the Aggie Network is building.</p></div>
+</div>
+<p id="emailBody"></p><div class="mail-support" id="supportExperiences"></div><div class="email-signoff"><a class="email-cta" id="emailCta">EXPLORE THE CAREER &amp; BUSINESS MARKET</a><p>Saturday, June 19, 2027 · College Station, Texas</p><p>One day. Four ways to connect.</p></div>
+<footer class="mail-footer"><strong>Howdy &amp; Connect</strong><br/>The Association of Former Students · Texas A&amp;M University<br/>Manage email preferences · Unsubscribe</footer></article>
+</details>
+<details class="strategy-note"><summary>Behind the strategy</summary><div class="note"><strong>Why change the next email?</strong> The next message gives more space to the experience the recipient clicked while still promoting the full event. If they click another experience, that newer interest becomes the main focus of subsequent messaging, and the earlier interest is still recorded. This lets their actions guide the campaign rather than assuming what they want based on their age or family situation.</div></details><div class="path-card decision-panel"><div class="decision-eyebrow">Your choice · Select one</div>
+<h3>Has something else caught their attention?</h3>
+<p>People can change their minds—or discover another reason to attend. Choose one additional interest to continue, or explore event details.</p>
+<div class="choices" id="pivotChoices" style="margin-top:14px"></div>
+<button class="btn btn-primary decision-primary" id="toStep4" type="button">Explore event details →</button></div>
+<div class="actions"><button class="btn btn-secondary" data-back="step2">↑ Review invitation</button></div>
+</section>
+<section class="content hidden" data-stage="4" id="step4">
+<div class="step-label">Consideration</div>
+<h2 id="considerTitle">The adventure continues. What's on their mind?</h2>
+<p class="lead" id="considerIntro"></p>
+<details class="strategy-note"><summary>Behind the strategy</summary><div class="note"><strong>What might help them decide?</strong> Someone can be interested in an event without being ready to buy a ticket. The campaign can explain pricing, the schedule, networking opportunities or family arrangements based on what they explore. In this demonstration, you choose the concern. In a real campaign, The Association would need a relevant click, stated preference or other reliable information before tailoring the message; a lack of registration alone does not reveal the reason.</div></details><div class="decision-panel decision-consider"><div class="decision-eyebrow">Your choice · Select one</div><div class="options" id="considerOptions"></div></div><details class="email-accordion contextual-email" hidden="" id="email-4">
+<summary><span aria-hidden="true" class="inbox-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3.5 7 8.5 6 8.5-6"></path></svg></span><span class="email-summary-copy"><span class="inbox-sender">The Association of Former Students</span><small>More than a day back on campus.</small></span><span class="expand-label">View email</span></summary>
+<article class="email-mock">
+<div class="email-meta"><b>SUBJECT</b>More than a day back on campus.<br/><b>PREHEADER</b>Here's what makes Howdy &amp; Connect worth the trip.</div><div class="email-brand"><img alt="Howdy &amp; Connect" decoding="async" loading="lazy" src="assets/images/howdy-connect-logo.webp"/><span>THE ASSOCIATION OF FORMER STUDENTS</span></div>
+<div class="email-hero">
+<img alt="" class="email-hero-img" decoding="async" loading="lazy" src="assets/images/shared-luncheon-keynote.jpg"/>
+<div class="email-hero-copy"><span>SATURDAY, JUNE 19, 2027</span><h3>Make the most of your day in Aggieland.</h3><p>Connections, opportunities, and Aggie tradition—all in one day.</p></div>
+</div><div class="consider-focus" id="considerFocus"></div>
+<p>Between work, family, and everything else on your calendar, making a trip to College Station takes a little planning. We want you to know what you'll get out of the day before you make the drive.</p>
+<h4>A full day of opportunities to connect.</h4>
+<p><b>Start together.</b> Share lunch, meet former students across industries, and hear from a featured keynote speaker.</p>
+<p><b>Build your network.</b> Guided conversations, industry-organized tables, and the Career &amp; Business Market make it easier to meet people beyond your usual circle.</p>
+<p><b>Make it your own.</b> Add the Aggie Golf Classic or Minnow Camp to create the experience that works for you.</p>
+<h4>Know what to expect.</h4>
+<ul><li>12:30 PM — Doors open and networking begins.</li><li>1:00 PM — Shared luncheon.</li><li>1:40 PM — Featured keynote.</li><li>2:45 PM — Career &amp; Business Market opens.</li><li>4:30 PM — Official event concludes.</li></ul>
+<p>Golf begins at 8:00 AM, and Minnow Camp check-in begins at noon.</p>
+<div class="editorial-pair"><figure><img alt="" decoding="async" loading="lazy" src="assets/images/aggie-business-market.jpg"/><figcaption>Build your network</figcaption></figure><figure><img alt="" decoding="async" loading="lazy" src="assets/images/minnow-camp-family-activities.jpg"/><figcaption>Make it a family day</figcaption></figure></div><div class="email-signoff"><a class="email-cta">SEE TICKETS &amp; EVENT DETAILS</a><p>One day. Four ways to connect. A whole lot of Aggie Spirit.</p></div>
+<footer class="mail-footer"><strong>Howdy &amp; Connect</strong><br/>The Association of Former Students · Texas A&amp;M University<br/>Manage email preferences · Unsubscribe</footer></article>
+</details>
+<div class="actions"><button class="btn btn-secondary" data-back="step3">↑ Previous section</button></div>
+<button class="btn btn-primary" disabled="" hidden="" id="toStep5" style="display:none!important" type="button">Continue</button></section>
+<section class="content hidden" data-stage="5" id="step5">
+<div class="step-label">Registration</div>
+<h2>Does interest turn into registration?</h2>
+<p class="lead">Interest can become commitment—or someone may need more time. The campaign should respond differently to each outcome.</p>
+<details class="email-accordion contextual-email" id="email-5">
+<summary><span aria-hidden="true" class="inbox-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3.5 7 8.5 6 8.5-6"></path></svg></span><span class="email-summary-copy"><span class="inbox-sender">The Association of Former Students</span><small>Your place at Howdy &amp; Connect is waiting.</small></span><span class="expand-label">View email</span></summary>
+<article class="email-mock">
+<div class="email-meta"><b>SUBJECT</b>Your place at Howdy &amp; Connect is waiting.<br/><b>PREHEADER</b>Choose your experience and join us in Aggieland on June 19.</div><div class="email-brand"><img alt="Howdy &amp; Connect" decoding="async" loading="lazy" src="assets/images/howdy-connect-logo.webp"/><span>THE ASSOCIATION OF FORMER STUDENTS</span></div>
+<div class="email-hero">
+<img alt="" class="email-hero-img" decoding="async" loading="lazy" src="assets/images/aggieland-campus-walkway.jpg"/>
+<div class="email-hero-copy"><span>REGISTRATION IS OPEN</span><h3>Let's make it a day to remember.</h3><p>Join former students from across the Aggie Network.</p></div>
+</div>
+<p>Your next Aggieland day is just around the corner. Join us for a day of connection, opportunity, and tradition.</p>
+<h4>Choose your ticket.</h4>
+<div class="email-price"><span>Howdy &amp; Connect</span><b>$85</b></div>
+<div class="email-price"><span>Young Alumni · Classes 2022–2027</span><b>$49</b></div>
+<div class="email-price"><span>Golf Package</span><b>$225</b></div>
+<div class="email-price"><span>Young Alumni Golf · Classes 2022–2027</span><b>$189</b></div>
+<div class="email-price"><span>Golf Foursome · Four Golf Packages</span><b>$840</b></div>
+<h4>Make it a family day.</h4>
+<p>Add Minnow Camp for $40 for the first child and $30 for each additional child. Camp includes supervised activities, lunch, a snack, and a T-shirt for children ages 5–17.</p>
+<h4>Your standard ticket includes:</h4>
+<ul><li>Shared luncheon and keynote.</li><li>Structured networking.</li><li>Access to the Career &amp; Business Market.</li><li>Market Passport and prize drawing.</li><li>Event name badge.</li></ul>
+<div class="editorial-pair"><figure><img alt="" decoding="async" loading="lazy" src="assets/images/shared-luncheon-keynote.jpg"/><figcaption>Reconnect over lunch</figcaption></figure><figure><img alt="" decoding="async" loading="lazy" src="assets/images/aggie-golf-tournament.jpg"/><figcaption>Make a connection on the course</figcaption></figure></div><div class="email-signoff"><a class="email-cta">REGISTER FOR HOWDY &amp; CONNECT</a><p>Saturday, June 19, 2027</p><p>We look forward to welcoming you back to Aggieland.</p></div>
+<footer class="mail-footer"><strong>Howdy &amp; Connect</strong><br/>The Association of Former Students · Texas A&amp;M University<br/>Manage email preferences · Unsubscribe</footer></article>
+</details>
+<details class="strategy-note"><summary>Behind the strategy</summary><div class="note"><strong>Why ask for registration now?</strong> After introducing the event and sharing information that may help someone decide, make it easy to choose a ticket. This email explains the prices, what is included and how to register. A completed registration changes the communications they receive; a click on the registration link alone does not.</div></details><div class="decision-panel"><div class="decision-eyebrow">Your choice · Select one</div><div class="options">
+<button class="option" data-outcome="registered"><span class="flip-inner"><span class="flip-face flip-front"><strong>They're ready to register</strong><span>Choose their ticket and complete simulated registration.</span></span><span class="flip-face flip-back"><span class="meta">WHAT AFS DOES NEXT</span><strong>Shift from promotion to preparation.</strong><p>Send confirmation and activity-specific details based on the actual registration selections. Suppress further H&amp;C acquisition messaging.</p><span class="flip-continue">Selection recorded <span>✓</span></span></span></span></button>
+<button class="option" data-outcome="notyet"><span class="flip-inner"><span class="flip-face flip-front"><strong>Not quite ready</strong><span>Keep the door open with a helpful follow-up—not pressure or invented urgency.</span></span><span class="flip-face flip-back"><span class="meta">WHAT AFS DOES NEXT</span><strong>Keep the door open.</strong><p>Send a measured follow-up with useful information tied to the person's selected consideration. Do not manufacture urgency or assume the reason for hesitation.</p><span class="flip-continue">Selection recorded <span>✓</span></span></span></span></button>
+</div></div>
+<div class="path-card context-panel" id="outcomeDetail"><p>Select a registration outcome to see the next communications.</p></div>
+<div class="actions"><button class="btn btn-secondary" data-back="step4">↑ Previous section</button></div>
+<button class="btn btn-primary" disabled="" hidden="" id="toStep6" style="display:none!important" type="button">Continue to campaign response →</button></section>
+<section class="content hidden" data-stage="6" id="step6"><div class="step-label">Campaign response</div><h2 id="responseTitle">What happens after the registration decision?</h2><p class="lead" id="responseLead"></p><div hidden="" id="retryPath"><details class="email-accordion contextual-email" id="email-nudge"><summary><span aria-hidden="true" class="inbox-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3.5 7 8.5 6 8.5-6"></path></svg></span><span class="email-summary-copy"><span class="inbox-sender">The Association of Former Students</span><small>Still thinking about coming back to Aggieland?</small></span><span class="expand-label">View email</span></summary><article class="email-mock"><div class="email-meta"><b>SUBJECT</b>Still thinking about coming back to Aggieland?<br/><b>PREHEADER</b>Find the experience that makes the day worthwhile.</div><div class="email-brand"><img alt="Howdy &amp; Connect" decoding="async" loading="lazy" src="assets/images/howdy-connect-logo.webp"/><span>THE ASSOCIATION OF FORMER STUDENTS</span></div><div class="email-hero"><img alt="Aggie community" class="email-hero-img" decoding="async" loading="lazy" src="assets/images/aggieland-campus-walkway.jpg"/><div class="email-hero-copy"><span>JUNE 19, 2027 · COLLEGE STATION</span><h3>Make the day yours.</h3><p>Find your reason to reconnect.</p></div></div><h4 id="nudgeTitle">Make the day yours.</h4><p id="nudgeInterest"></p><p id="nudgeConcern"></p><p>Join us June 19 for the shared luncheon, keynote, Career &amp; Business Market and optional golf and Minnow Camp experiences.</p><div class="editorial-pair"><figure><img alt="" decoding="async" loading="lazy" src="assets/images/aggie-business-market.jpg"/><figcaption>Professional connections</figcaption></figure><figure><img alt="" decoding="async" loading="lazy" src="assets/images/minnow-camp-family-activities.jpg"/><figcaption>Something for the family</figcaption></figure></div><div class="email-signoff"><a class="email-cta">EXPLORE TICKETS &amp; EVENT DETAILS</a></div><footer class="mail-footer"><strong>Howdy &amp; Connect</strong><br/>The Association of Former Students · Texas A&amp;M University<br/>Manage email preferences · Unsubscribe</footer></article></details><details class="strategy-note"><summary>Behind the strategy</summary><div class="note"><strong>Why send another invitation?</strong> If someone has not registered, a follow-up gives them another opportunity to explore the event and buy a ticket. The proposed campaign would use known interests or concerns where available; this example is a general reminder. Limit Howdy &amp; Connect promotional emails to one per seven days, and pause them after three consecutive messages without meaningful engagement, such as a click. If they still do not register in this demonstration, event promotion ends, but other relevant Association communications can continue according to their preferences.</div></details><div class="path-card decision-panel"><div class="decision-eyebrow">Your choice · Select one</div><div class="meta">Next decision</div><h3>Does the follow-up change their decision?</h3><div class="options"><button class="option" data-retry="yes"><strong>They decide to register</strong><span>Move into confirmation and event preparation.</span></button><button class="option" data-retry="no"><strong>They still don't register</strong><span>End event acquisition and keep the relationship open.</span></button></div></div></div><div hidden="" id="registeredPath"><details class="strategy-note"><summary>Behind the strategy</summary><div class="note"><strong>Why stop promoting the event?</strong> Once someone completes registration, stop sending emails asking them to register for Howdy &amp; Connect. Instead, confirm their ticket and add-ons, then send practical reminders based on what they actually booked. Someone who clicked golf but purchased a standard ticket should not receive golf check-in instructions. These emails help registered guests prepare for the day.</div></details><div class="path-card decision-panel" id="ticketPanel"><div class="decision-eyebrow">Your choice · Complete registration</div><div class="meta">SIMULATED REGISTRATION · NO PAYMENT OR PERSONAL DATA</div><h3>What did they actually register for?</h3><p>Interest clicks do not determine ticket purchases. Choose their registration details to personalize the confirmation.</p><div class="actions" style="align-items:flex-end;justify-content:flex-start;flex-wrap:wrap"><label>Ticket type<br/><select id="ticketType" style="font:inherit;padding:9px;border:1px solid var(--line);border-radius:5px;background:var(--cream);max-width:100%"></select></label><label>Children attending Minnow Camp<br/><select id="campCount" style="font:inherit;padding:9px;border:1px solid var(--line);border-radius:5px;background:var(--cream)"><option value="0">None</option><option value="1">1 child</option><option value="2">2 children</option><option value="3">3 children</option></select></label></div><div class="actions"><button class="btn btn-primary" id="confirmTicket">Complete simulated registration →</button></div></div><div hidden="" id="confirmationStage"><details class="email-accordion contextual-email" id="email-6">
+<summary><span aria-hidden="true" class="inbox-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3.5 7 8.5 6 8.5-6"></path></svg></span><span class="email-summary-copy"><span class="inbox-sender">The Association of Former Students</span><small>You're registered! We'll see you in Aggieland.</small></span><span class="expand-label">View email</span></summary>
+<article class="email-mock">
+<div class="email-meta"><b>SUBJECT</b>You're registered! We'll see you in Aggieland.<br/><b>PREHEADER</b>Your Howdy &amp; Connect registration is confirmed. Here's what comes next.</div><div class="email-brand"><img alt="Howdy &amp; Connect" decoding="async" loading="lazy" src="assets/images/howdy-connect-logo.webp"/><span>THE ASSOCIATION OF FORMER STUDENTS</span></div>
+<div class="email-hero">
+<img alt="" class="email-hero-img" decoding="async" loading="lazy" src="assets/images/aggieland-campus-walkway.jpg"/>
+<div class="email-hero-copy"><span>REGISTRATION CONFIRMED</span><h3>Howdy, Aggie!</h3><p>We're looking forward to welcoming you back to College Station.</p></div>
+</div>
+<p>You're officially on the list for Howdy &amp; Connect. Get ready for a day of connection, community, and Aggie Spirit.</p>
+<h4>Your event details</h4>
+<p><b>Saturday, June 19, 2027</b><br/>Memorial Student Center &amp; Traditions Club<br/>College Station, Texas</p>
+<h4>Your registration</h4>
+<div class="email-personalize"><b>PERSONALIZED REGISTRATION DETAILS</b><p>Ticket type: {{ticket_type}}<br/>Additional experiences: {{registered_add_ons}}<br/>Registered attendees: {{attendee_count}}</p></div>
+<h4>Plan your day.</h4>
+<ul><li>Golf participants: Check-in begins at 7:15 AM at Traditions Club. The shotgun start is at 8:00 AM.</li><li>Luncheon attendees: Doors open at 12:30 PM. Lunch begins at 1:00 PM.</li><li>Market attendees: The Career &amp; Business Market opens at 2:45 PM.</li><li>Minnow Camp families: Check-in begins at noon. Pickup begins at 4:30 PM.</li></ul>
+<div class="editorial-pair"><figure><img alt="" decoding="async" loading="lazy" src="assets/images/shared-luncheon-keynote.jpg"/><figcaption>Your luncheon &amp; keynote</figcaption></figure><figure><img alt="" decoding="async" loading="lazy" src="assets/images/aggie-business-market.jpg"/><figcaption>Your afternoon at the market</figcaption></figure></div><div class="email-signoff"><a class="email-cta">REVIEW EVENT DETAILS</a><p>We'll be in touch as the event gets closer with helpful reminders and anything else you need to know.</p><p>Thanks for being part of the Aggie Network.</p></div>
+<footer class="mail-footer"><strong>Howdy &amp; Connect</strong><br/>The Association of Former Students · Texas A&amp;M University<br/>Manage email preferences · Unsubscribe</footer></article>
+</details></div><div class="actions" hidden="" id="prepareActions"><button class="btn btn-primary" id="showReminder">Advance to event reminder →</button></div><div hidden="" id="reminderStage"><details class="email-accordion contextual-email" id="email-7">
+<summary><span aria-hidden="true" class="inbox-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3.5 7 8.5 6 8.5-6"></path></svg></span><span class="email-summary-copy"><span class="inbox-sender">The Association of Former Students</span><small>We're almost there. See you Saturday!</small></span><span class="expand-label">View email</span></summary>
+<article class="email-mock">
+<div class="email-meta"><b>SUBJECT</b>We're almost there. See you Saturday!<br/><b>PREHEADER</b>Your quick guide to Howdy &amp; Connect on June 19.</div><div class="email-brand"><img alt="Howdy &amp; Connect" decoding="async" loading="lazy" src="assets/images/howdy-connect-logo.webp"/><span>THE ASSOCIATION OF FORMER STUDENTS</span></div>
+<div class="email-hero">
+<img alt="" class="email-hero-img" decoding="async" loading="lazy" src="assets/images/aggie-business-market.jpg"/>
+<div class="email-hero-copy"><span>YOUR EVENT REMINDER</span><h3>It's almost time to come home.</h3><p>Here's a quick look at the day so you can make the most of your time in Aggieland.</p></div>
+</div>
+<h4>Saturday, June 19, 2027</h4>
+<ul><li>7:15 AM — Golf check-in.</li><li>8:00 AM — Golf shotgun start.</li><li>12:00 PM — Minnow Camp check-in.</li><li>12:15 PM — Event registration opens.</li><li>12:30 PM — Luncheon doors open.</li><li>1:00 PM — Lunch begins.</li><li>1:40 PM — Keynote.</li><li>2:45 PM — Career &amp; Business Market.</li><li>4:30 PM — Event concludes.</li></ul>
+<h4>A few things to remember.</h4>
+<ul><li>Golf participants should plan to arrive before the 8:00 AM shotgun start.</li><li>Minnow Camp families should bring any required registration and pickup information.</li><li>Market Passport prize drawing takes place at 4:15 PM. You must be present to win.</li><li>Minnow Camp pickup begins at 4:30 PM.</li></ul>
+<div class="editorial-pair"><figure><img alt="" decoding="async" loading="lazy" src="assets/images/aggieland-campus-walkway.jpg"/><figcaption>Back in Aggieland</figcaption></figure><figure><img alt="" decoding="async" loading="lazy" src="assets/images/shared-luncheon-keynote.jpg"/><figcaption>Connect with fellow Aggies</figcaption></figure></div><div class="email-signoff"><a class="email-cta">VIEW EVENT DETAILS</a><p>Safe travels, and we'll see you in Aggieland!</p></div>
+<footer class="mail-footer"><strong>Howdy &amp; Connect</strong><br/>The Association of Former Students · Texas A&amp;M University<br/>Manage email preferences · Unsubscribe</footer></article>
+</details></div></div><div class="actions"><button class="btn btn-secondary" data-back="step5">↑ Review registration decision</button><button class="btn btn-primary" disabled="" hidden="" id="toStep7">Advance to event day →</button></div></section><section class="content hidden" data-stage="7" id="step7"><div class="step-label">Event day</div><img alt="Aggieland campus" class="event-banner" decoding="async" loading="lazy" src="assets/images/aggieland-campus-walkway.jpg"/><h2 id="eventTitle">June 19 · Howdy &amp; Connect</h2><p class="lead" id="eventLead"></p><div hidden="" id="eventRegistered"><div class="path-card context-panel"><div class="meta">EVENT DAY</div><h3>Registration isn't the same as attendance.</h3><p id="eventDetails"></p></div><details class="strategy-note"><summary>Behind the strategy</summary><div class="note"><strong>Why record attendance separately?</strong> Buying a ticket is a commitment, not proof that someone arrived. The Association would use event check-in or another reliable attendance record to distinguish guests who attended from those who did not. That record determines which post-event message is appropriate.</div></details><div class="decision-panel"><div class="decision-eyebrow">Your choice · Select one</div><div class="options"><button class="option" data-attendance="attended"><strong>They attend the event</strong><span>Record attendance and send the attendee follow-up.</span></button><button class="option" data-attendance="missed"><strong>They register but don't attend</strong><span>Send a different follow-up without thanking them for attending.</span></button></div></div></div><div class="path-card context-panel" hidden="" id="eventUnregistered"><h3>The event takes place</h3><p>They did not register. No confirmation, attendee reminders or attendee thank-you messages are sent.</p></div><div class="actions"><button class="btn btn-secondary" data-back="step6">↑ Campaign response</button><button class="btn btn-primary" disabled="" id="toStep8" style="display:none!important">Continue to post-event communications →</button></div></section><section class="content hidden" data-stage="8" id="step8"><div class="step-label">After the event</div><h2 id="afterTitle">Keep the connection going.</h2><p class="lead" id="afterLead"></p><details class="strategy-note"><summary>Behind the strategy</summary><div class="note"><strong>Why follow up after the event?</strong> Thank people who attended and ask for feedback. Send a different message to registered guests who missed the event, and offer other ways to connect to people who never registered. Do not thank someone for attending unless attendance is recorded. Track feedback and later participation in A&amp;M Clubs, class activities or future Association events separately, so we can see whether the relationship continues beyond this one day.</div></details><div hidden="" id="afterAttended"><details class="email-accordion contextual-email" id="email-8">
+<summary><span aria-hidden="true" class="inbox-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3.5 7 8.5 6 8.5-6"></path></svg></span><span class="email-summary-copy"><span class="inbox-sender">The Association of Former Students</span><small>Thanks for making Howdy &amp; Connect special.</small></span><span class="expand-label">View email</span></summary>
+<article class="approved-mail"><div class="email-meta approved-meta"></div><div class="mail-art"><img alt="Post-event thank-you" decoding="async" loading="lazy" src="assets/emails/04_Post_Event_Thank_You.png"/></div></article>
+</details></div><div hidden="" id="afterMissed"><details class="email-accordion contextual-email" id="email-missed"><summary><span aria-hidden="true" class="inbox-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3.5 7 8.5 6 8.5-6"></path></svg></span><span class="email-summary-copy"><span class="inbox-sender">The Association of Former Students</span><small>We missed you in Aggieland.</small></span><span class="expand-label">View email</span></summary><article class="email-mock"><div class="email-meta"><b>SUBJECT</b>We missed you in Aggieland.<br/><b>PREHEADER</b>There are more ways to stay connected with your Aggie Network.</div><div class="email-brand"><img alt="Howdy &amp; Connect" decoding="async" loading="lazy" src="assets/images/howdy-connect-logo.webp"/><span>THE ASSOCIATION OF FORMER STUDENTS</span></div><div class="email-hero"><img alt="Aggie community" class="email-hero-img" decoding="async" loading="lazy" src="assets/images/shared-luncheon-keynote.jpg"/><div class="email-hero-copy"><span>THE AGGIE NETWORK</span><h3>We missed you in Aggieland.</h3><p>There’s always another opportunity to connect.</p></div></div><h4>We hope to see you at a future event.</h4><p>We missed you at Howdy &amp; Connect. If your plans changed, we understand. Stay connected with fellow Aggies through local clubs, class activities and future events.</p><div class="editorial-pair"><figure><img alt="" decoding="async" loading="lazy" src="assets/images/aggieland-campus-walkway.jpg"/><figcaption>Future campus events</figcaption></figure><figure><img alt="" decoding="async" loading="lazy" src="assets/images/aggie-business-market.jpg"/><figcaption>Connect with fellow former students</figcaption></figure></div><div class="email-signoff"><a class="email-cta">FIND YOUR NEXT CONNECTION</a></div><footer class="mail-footer"><strong>Howdy &amp; Connect</strong><br/>The Association of Former Students · Texas A&amp;M University<br/>Manage email preferences · Unsubscribe</footer></article></details></div><div hidden="" id="afterNurture"><details class="email-accordion contextual-email" id="email-nurture"><summary><span aria-hidden="true" class="inbox-avatar"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3.5 7 8.5 6 8.5-6"></path></svg></span><span class="email-summary-copy"><span class="inbox-sender">The Association of Former Students</span><small>Your Aggie Network is always here.</small></span><span class="expand-label">View email</span></summary><article class="email-mock"><div class="email-meta"><b>SUBJECT</b>Your Aggie Network is always here.<br/><b>PREHEADER</b>Find more ways to connect with fellow Aggies.</div><div class="email-brand"><img alt="Howdy &amp; Connect" decoding="async" loading="lazy" src="assets/images/howdy-connect-logo.webp"/><span>THE ASSOCIATION OF FORMER STUDENTS</span></div><div class="email-hero"><img alt="Aggie community" class="email-hero-img" decoding="async" loading="lazy" src="assets/images/aggieland-campus-walkway.jpg"/><div class="email-hero-copy"><span>YOUR AGGIE NETWORK</span><h3>Once an Aggie, always an Aggie.</h3><p>Find your next opportunity to reconnect.</p></div></div><h4>Keep your Aggie connection going.</h4><p>Whether or not you made it to Howdy &amp; Connect, there are always ways to be part of the Aggie Network.</p><p>Meet former students near you through A&amp;M Clubs, reconnect through class activities, or explore future Association events.</p><div class="editorial-pair"><figure><img alt="" decoding="async" loading="lazy" src="assets/images/shared-luncheon-keynote.jpg"/><figcaption>Class activities</figcaption></figure><figure><img alt="" decoding="async" loading="lazy" src="assets/images/aggie-business-market.jpg"/><figcaption>A&amp;M Clubs and networks</figcaption></figure></div><div class="email-signoff"><a class="email-cta">EXPLORE THE AGGIE NETWORK</a></div><footer class="mail-footer"><strong>Howdy &amp; Connect</strong><br/>The Association of Former Students · Texas A&amp;M University<br/>Manage email preferences · Unsubscribe</footer></article></details></div><div class="path-card context-panel"><div class="meta">LONG-TERM ENGAGEMENT</div><h3>One event is only the beginning.</h3><p id="afterDetail"></p></div><div class="actions"><button class="btn btn-secondary" data-back="step7">↑ Review event outcome</button><button class="btn btn-primary" id="toStep9">View campaign recap →</button></div></section><section class="content hidden" data-stage="9" id="step9">
+<div class="step-label">Campaign recap</div>
+<h2 id="summaryTitle">Different paths. One Aggie connection.</h2>
+<div class="recap-outcome"><strong>Journey outcome</strong><span id="summaryLead"></span></div><h3 class="recap-heading">How the journey unfolded</h3>
+<ol class="journey-recap" id="journeyRecap"></ol><div class="summary-grid">
+<div class="summary"><b>What caught their interest</b><p id="summaryInterests"></p></div>
+<div class="summary"><b>How we responded</b><p id="summaryResponse"></p></div>
+<div class="summary"><b>What the outcome tells us</b><p id="summaryLearning"></p></div>
+<div class="summary"><b>What happens next</b><p id="summaryNext"></p></div>
+</div>
+<details class="strategy-note"><summary>Behind the strategy</summary><div class="note"><strong>What does this journey demonstrate?</strong> One event can appeal to former students for different reasons. Their clicks help shape what we communicate, completed registration tells us who has committed, and attendance tells us who actually participated. These are separate outcomes. The long-term goal is to turn interest into meaningful involvement with the Aggie Network, not simply to sell tickets or increase email clicks.</div></details>
+<div class="actions"><button class="btn btn-secondary" id="restart">↻ Start over</button><button class="btn btn-primary" id="switchPersona">Try the other adventurer →</button></div>
+</section>
+</div></main>
+<div class="footer"><strong>Howdy &amp; Connect</strong> · A day back in Aggieland · Campaign experience for AFS strategy presentation<br/>Illustrative personas and interactive journey. Registration and personal information are not collected in this prototype.</div>
+<script>
+const assetURL=path=>window.HC_ASSETS?.[path]||path;
+const data={
+  anna:{name:"Anna Lee",primary:"market",reason:"Anna is building her career and looking to establish professional and social connections after relocating to Austin.",considerTitle:"What would help Anna decide?",considerIntro:"Her persona highlights selective spending, limited free time, and a desire to build connections. Which consideration should the next message help address?",options:[["value","Show the value","Explain what the day offers beyond simply attending another event."],["connections","Make connections feel tangible","Highlight professional networking and opportunities to meet other Aggies."],["travel","Make the trip feel manageable","Point to the event date, schedule and travel information without assuming travel is a dealbreaker."]]},
+  justin:{name:"Justin Watt",primary:"minnow",reason:"Justin values his Aggie connection but needs an experience that feels worthwhile for him and his family.",considerTitle:"What would help Justin decide?",considerIntro:"His persona highlights family commitments, time constraints, travel planning, and the need for clear personal or professional value. Which consideration should the next message help address?",options:[["family","Clarify the family experience","Explain Minnow Camp, age groups, and what parents need to know."],["value","Show the value of the day","Connect the shared experience, Market and optional activities to the overall ticket value."],["travel","Make planning easier","Point to schedule and travel information so he can assess the trip from Houston."]]}
+};
+for(const p of Object.values(data)){
+ if(!p.options.some(o=>o[0]==="family"))p.options.push(["family","Clarify the family experience","Explain Minnow Camp and practical information for families."]);
+ if(!p.options.some(o=>o[0]==="connections"))p.options.push(["connections","Make connections feel tangible","Highlight professional networking and opportunities to meet other Aggies."]);
+ p.options.push(["cost","Clarify ticket costs","Explain the ticket options, what is included and optional add-ons."]);
+}
+const experiences={
+ luncheon:{name:"Shared Luncheon & Keynote",tag:"A table worth coming back to.",cta:"EXPLORE THE LUNCHEON",headline:"A table worth coming back to.",body:"Reconnect with fellow former students over lunch, guided networking at industry tables, and a featured keynote."},
+ golf:{name:"Aggie Golf Tournament",tag:"A little friendly competition goes a long way.",cta:"EXPLORE THE GOLF EXPERIENCE",headline:"Take your connections to the course.",body:"An 18-hole, four-person scramble brings friendly competition together with professional connection."},
+ market:{name:"Aggie Career & Business Market",tag:"Discover what Aggies are building.",cta:"EXPLORE THE CAREER & BUSINESS MARKET",headline:"See what Aggies are building.",body:"Meet Aggie-owned and Aggie-affiliated businesses, explore industry-organized booths, and make new connections."},
+ minnow:{name:"Minnow Camp",tag:"A day for the next generation, too.",cta:"EXPLORE MINNOW CAMP",headline:"Bring the next generation along.",body:"Minnow Camp offers supervised, age-based activities for children ages 5–17, giving families another way to make the day theirs."}
+};
+let persona=null, interests=[], consideration=null, outcome=null, step=1;
+const ids=["step1","step2","step3","step4","step5","step6","step7","step8","step9"];
+function show(n,scroll=true){
+ step=n;
+ ids.forEach((id,i)=>document.getElementById(id).classList.toggle("hidden",i>=n));
+ document.querySelectorAll('section[data-stage]').forEach((el,i)=>{el.classList.toggle('current-stage',i===n-1);el.classList.toggle('completed-stage',i<n-1);if(i===n-1)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
+ const who=document.getElementById('journeyIdentity');if(who){who.hidden=!persona;who.querySelector('img').src=persona?assetURL(persona==='anna'?'assets/anna-lee.webp':'assets/justin-watt.webp'):'';who.querySelector('strong').textContent=persona?data[persona].name:'';who.querySelector('small').textContent=`Stage ${n} of 9`;}
+
+ if(who){who.querySelector(".companion-current").textContent=document.querySelector(`#${ids[n-1]} .step-label`).textContent;}
+ updateLocks();
+ const target=document.getElementById(ids[n-1]);
+ if(target && scroll){
+   target.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+}
+const personaBack={
+ anna:["What AFS learns","Anna's profile suggests that career-building and finding a local Aggie community may be relevant message angles. AFS can use life stage and location—where available—to make the invitation feel more relevant, without assuming every young alum has the same priorities."],
+ justin:["What AFS learns","Justin's profile suggests that family logistics, limited time and a compelling reason to return may matter. AFS can make family options and practical planning details easier to find, without assuming family programming is his only motivation."]
+};
+
+document.querySelectorAll('.persona').forEach(b=>{
+ b.addEventListener('click',()=>{if(persona||step!==1)return;const flipped=b.classList.toggle('profile-flipped');b.setAttribute('aria-expanded',String(flipped));b.querySelector('.profile-back').setAttribute('aria-hidden',String(!flipped));b.querySelector('.profile-front').setAttribute('aria-hidden',String(flipped));b.setAttribute('aria-label',(flipped?'Return to portrait of ':'View profile of ')+data[b.dataset.persona].name);});
+});
+document.querySelectorAll('[data-confirm-persona]').forEach(b=>{b.onclick=()=>{if(persona||step!==1)return;const k=b.dataset.confirmPersona;clearFrom(2);interests=[];syncInterests();persona=k;document.querySelectorAll('.persona').forEach(x=>{x.classList.toggle('selected',x.dataset.persona===k);x.classList.remove('profile-flipped');x.setAttribute('aria-expanded','false');x.querySelector('.profile-back').setAttribute('aria-hidden','true');x.querySelector('.profile-front').setAttribute('aria-hidden','false');});document.getElementById('toStep2').disabled=false;show(2);};});
+document.getElementById('toStep2').onclick=()=>{if(persona)show(2);};
+const signalDescriptions={
+ luncheon:["What AFS does with this click","Give the Shared Luncheon & Keynote more emphasis in a follow-up—highlighting reconnection, shared conversation and the keynote. Keep the other experiences visible as additional ways to attend."],
+ golf:["What AFS does with this click","Give the Aggie Golf Tournament more emphasis—highlighting the scramble and opportunities to connect on the course. Keep the other experiences visible as additional ways to attend."],
+ market:["What AFS does with this click","Give the Aggie Career & Business Market more emphasis—highlighting Aggie businesses, professional connections and industry discovery. Keep the other experiences visible as additional ways to attend."],
+ minnow:["What AFS does with this click","Give Minnow Camp more emphasis—highlighting the family option and practical details parents may need. Keep the other experiences visible as additional ways to attend."]
+};
+const imageFiles={luncheon:"shared-luncheon-keynote.jpg",golf:"aggie-golf-tournament.jpg",market:"aggie-business-market.jpg",minnow:"minnow-camp-family-activities.jpg"};
+function chosenPrimary(){return interests[interests.length-1];}
+function selectInterest(k,fromFollow=false){clearFrom(fromFollow?4:3);interests=interests.filter(x=>x!==k);interests.push(k);document.querySelectorAll('#interestChoices .choice').forEach(x=>{let active=interests.includes(x.dataset.interest);x.classList.toggle('selected',active);x.setAttribute('aria-pressed',active);x.querySelector('.check').textContent=active?'✓':'＋';});document.getElementById('toStep3').disabled=false;}
+function advanceInterest(k){if(interests.length||step!==2)return;selectInterest(k);document.getElementById('toStep3').click();}
+document.querySelectorAll('#interestChoices .choice').forEach(b=>b.onclick=()=>advanceInterest(b.dataset.interest));
+document.querySelectorAll('[data-mail-interest]').forEach(a=>a.onclick=e=>{e.preventDefault();advanceInterest(a.dataset.mailInterest);});
+function renderFollow(){const p=data[persona],k=chosenPrimary(),e=experiences[k];const finalArt={market:["02_Career_Business_Market.png","Your next Aggie connection could be waiting."],minnow:["03_Minnow_Camp.png","Make it an Aggie day for the whole family."]}[k];document.getElementById('approvedFollow').hidden=!finalArt;document.querySelector('#email-interest .email-mock').hidden=!!finalArt;if(finalArt)document.getElementById('approvedFollowImage').src=assetURL('assets/emails/'+finalArt[0]);document.getElementById('followTitle').textContent=p.name+"’s next message reflects what caught their eye.";document.getElementById('followIntro').textContent='The latest click leads the message. Earlier interests remain recorded.';document.getElementById('heroInterest').textContent=e.name;document.getElementById('heroReason').textContent=e.tag+' Recorded interests: '+interests.map(x=>experiences[x].name).join(', ')+'.';document.getElementById('emailHeadline').textContent=e.headline;document.getElementById('emailBody').textContent=e.body;document.getElementById('emailCta').textContent=e.cta;document.getElementById('dynamicSubject').textContent=finalArt?finalArt[1]:e.headline;setPH('email-interest',k==='market'?'Meet the people and businesses making things happen across the Aggie Network.':k==='minnow'?"Bring the kids along. We've got an Aggie adventure planned for them, too.":e.tag);document.getElementById('dynamicMeta').innerHTML='<b>SUBJECT</b>'+e.headline+'<br><b>PREHEADER</b>'+e.tag;document.getElementById('dynamicImage').src=assetURL('assets/images/'+imageFiles[k]);document.getElementById('dynamicKicker').textContent=e.name.toUpperCase();document.getElementById('dynamicTag').textContent=e.tag;document.getElementById('supportExperiences').innerHTML=Object.keys(experiences).filter(x=>x!==k).map(x=>`<button data-pivot="${x}"><img src="${assetURL('assets/images/'+imageFiles[x])}" alt=""><span>${experiences[x].name}</span></button>`).join('');document.querySelectorAll('[data-pivot]').forEach(b=>b.onclick=()=>{advancePivot(b.dataset.pivot);});renderPivot();wireApprovedFollow(k);}
+function advancePivot(k){if(step!==3)return;selectInterest(k,true);renderFollow();$("toStep4").click();}
+function renderPivot(){const w=document.getElementById('pivotChoices');w.innerHTML='';Object.entries(experiences).forEach(([k,e])=>{const b=document.createElement('button');b.className='option'+(interests.includes(k)?' selected':'');b.innerHTML=`<strong>${e.name}</strong><span>${k===chosenPrimary()?'Lead interest':interests.includes(k)?'Recorded interest':'Explore this experience'}</span>`;b.onclick=()=>{advancePivot(k);};w.append(b);});}
+document.getElementById('toStep3').onclick=()=>{renderFollow();show(3);};
+
+const $=id=>document.getElementById(id);
+let firstOutcome=null, retryDecision=null, attendance=null, registration=null, prepared=false;
+const concerns={
+ value:["Make the most of your day in Aggieland.","One ticket. A day of connections and Aggie tradition.","Your ticket brings together lunch, keynote, networking and the Career & Business Market. Choose optional experiences to make the day yours."],
+ cost:["Find the ticket that works for you.","See ticket prices, inclusions and optional experiences.","Standard tickets are $85; eligible Classes of 2022–2027 pay $49. Golf packages are $225 or $189 for eligible Young Alumni; Minnow Camp is $40 for the first child and $30 per sibling."],
+ connections:["Make your next Aggie connection.","See how networking fits into your day.","Meet fellow former students through guided conversations, industry-organized booths and Ask an Ag spotlights."],
+ travel:["Make your trip to Aggieland easier.","Plan around the June 19 schedule.","Luncheon doors open at 12:30 PM; golf begins at 8 AM and Minnow Camp check-in starts at noon. Plan your travel around the experiences you select."],
+ family:["Make it a day for the whole family.","Find out what Minnow Camp includes.","Minnow Camp welcomes ages 5–17, with supervised activities, lunch, snack and a T-shirt. Check-in starts at noon; pickup is 4:30–5 PM."]
+};
+function clearFrom(n){
+ for(let i=n;i<=9;i++) {const section=$(ids[i-1]);if(section){section.classList.add('hidden');section.querySelectorAll('details').forEach(d=>d.open=false);}}
+ if(n<=4){consideration=null;$('considerOptions').innerHTML='';$('email-4').hidden=true;$('toStep5').disabled=true;}
+ if(n<=5){firstOutcome=null;outcome=null;document.querySelectorAll('[data-outcome]').forEach(b=>{b.classList.remove('selected','flipped');b.setAttribute('aria-pressed','false');});$('outcomeDetail').innerHTML='<p>Select a registration outcome to see the next communications.</p>';$('toStep6').disabled=true;}
+ if(n<=6){retryDecision=null;registration=null;prepared=false;$('retryPath').hidden=true;$('registeredPath').hidden=true;$('confirmationStage').hidden=true;$('reminderStage').hidden=true;$('prepareActions').hidden=true;$('toStep7').disabled=true;document.querySelectorAll('[data-retry]').forEach(b=>b.classList.remove('selected'));}
+ if(n<=7){attendance=null;document.querySelectorAll('[data-attendance]').forEach(b=>b.classList.remove('selected'));$('toStep8').disabled=true;}
+ if(n<=8){['afterAttended','afterMissed','afterNurture'].forEach(id=>$(id).hidden=true);}
+ if(step>=n)show(n-1,false);
+}
+function syncInterests(){document.querySelectorAll('#interestChoices .choice').forEach(b=>{let active=interests.includes(b.dataset.interest);b.classList.toggle('selected',active);b.setAttribute('aria-pressed',active);b.querySelector('.check').textContent=active?'✓':'＋';});$('toStep3').disabled=!interests.length;}
+function pickConcern(key,b){
+ if(step!==4||consideration)return;
+ clearFrom(5);consideration=key;
+ document.querySelectorAll('#considerOptions .option').forEach(x=>{x.classList.toggle('selected',x===b);x.classList.toggle('flipped',x===b);x.setAttribute('aria-pressed',x===b);});
+ const [subject,preheader,body]=concerns[key];$('considerFocus').textContent=body;
+ $('email-4').querySelector('.email-summary-copy small').textContent=subject;setPH('email-4',preheader);
+ $('email-4').querySelector('.email-meta').innerHTML='<b>SUBJECT</b>'+subject+'<br><b>PREHEADER</b>'+preheader;
+ $('email-4').querySelector('.email-hero h3').textContent=subject;
+ $('email-4').hidden=false;$('toStep5').disabled=false;show(5,false);$('email-4').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('toStep4').onclick=()=>{
+ if(step!==3||!persona||!interests.length)return;
+ const p=data[persona];$('considerTitle').textContent=p.considerTitle;$('considerIntro').textContent=p.considerIntro;
+ const wrap=$('considerOptions');wrap.innerHTML='';
+ p.options.forEach(o=>{const b=document.createElement('button');b.className='option';b.dataset.concern=o[0];b.setAttribute('aria-pressed','false');b.innerHTML=`<strong>${o[1]}</strong><span>${o[2]}</span>`;b.onclick=()=>pickConcern(o[0],b);wrap.appendChild(b);if(consideration===o[0]){b.classList.add('selected','flipped');b.setAttribute('aria-pressed','true');}});
+ show(4);
+};
+$('toStep5').onclick=()=>{if(consideration&&step===4)show(5);};
+function setOutcome(v){
+ if(step!==5||firstOutcome)return;
+ clearFrom(6);firstOutcome=v;outcome=v;
+ document.querySelectorAll('[data-outcome]').forEach(b=>{const active=b.dataset.outcome===v;b.classList.toggle('selected',active);b.classList.toggle('flipped',active);b.setAttribute('aria-pressed',active);});
+ $('outcomeDetail').innerHTML=v==='registered'?'<h3>Registration completed</h3><p>Shift from promotion to confirmation and practical event preparation.</p>':'<h3>Not registered yet</h3><p>Send a helpful follow-up based on observed interest and the selected consideration, then give them another opportunity to register.</p>';
+ $('toStep6').disabled=false;$('toStep6').click();
+}
+document.querySelectorAll('[data-outcome]').forEach(b=>b.addEventListener('click',()=>setOutcome(b.dataset.outcome)));
+function openRegistered(){
+ outcome='registered';$('registeredPath').hidden=false;$('retryPath').hidden=firstOutcome!=='notyet';
+ $('responseTitle').textContent='From persuasion to preparation.';$('responseLead').textContent='Registration has been completed. Confirm their actual selections, then prepare them for the event.';
+ const young=persona==='anna';const tickets=[['standard','Standard H&C — $85'],...(young?[['young','Young Alumni — $49']]:[]),['golf','Golf Package — $225'],...(young?[['younggolf','Young Alumni Golf — $189']]:[]),['foursome','Golf Foursome — $840']];
+ $('ticketType').innerHTML=tickets.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+ if(registration){$('ticketType').value=registration.key;$('campCount').value=registration.children;}else{$('campCount').value='0';}
+ $('confirmationStage').hidden=!registration;$('prepareActions').hidden=!registration||prepared;$('reminderStage').hidden=!prepared;$('toStep7').disabled=!prepared;
+}
+$('toStep6').onclick=()=>{
+ if(!firstOutcome)return;
+ if(outcome==='registered'){openRegistered();}else{
+ $('responseTitle').textContent='Keep the door open.';$('responseLead').textContent='One helpful follow-up can reconnect the event to their demonstrated interest and address the selected concern.';$('retryPath').hidden=false;$('registeredPath').hidden=true;
+ $('nudgeTitle').textContent=experiences[chosenPrimary()].headline;$('nudgeInterest').textContent=experiences[chosenPrimary()].body;$('nudgeConcern').textContent=concerns[consideration][2];$('toStep7').disabled=retryDecision!=='no';
+ }
+ show(6);
+};
+function retry(v){
+ if(step!==6||retryDecision||firstOutcome!=="notyet")return;
+ clearFrom(7);retryDecision=v;registration=null;prepared=false;
+ document.querySelectorAll('[data-retry]').forEach(b=>{b.classList.toggle('selected',b.dataset.retry===v);b.setAttribute('aria-pressed',b.dataset.retry===v);});
+ if(v==='yes'){openRegistered();updateLocks();$('ticketPanel').scrollIntoView({behavior:'smooth',block:'start'});}else{outcome='notyet';$('registeredPath').hidden=true;$('responseTitle').textContent='Keep the door open.';$('responseLead').textContent='They still have not registered. End event acquisition after this illustrative follow-up, and continue the broader Association relationship.';$('toStep7').disabled=false;$('toStep7').click();}
+}
+document.querySelectorAll('[data-retry]').forEach(b=>b.onclick=()=>retry(b.dataset.retry));
+function registrationChanged(){registration=null;prepared=false;clearFrom(7);$('confirmationStage').hidden=true;$('reminderStage').hidden=true;$('prepareActions').hidden=true;$('toStep7').disabled=true;}
+$('ticketType').onchange=registrationChanged;$('campCount').onchange=registrationChanged;
+$('confirmTicket').onclick=()=>{
+ if(step!==6||registration||outcome!=='registered')return;
+ clearFrom(7);const key=$('ticketType').value,children=Number($('campCount').value),golf=['golf','younggolf','foursome'].includes(key);const name=$('ticketType').selectedOptions[0].textContent;
+ registration={key,children,golf,name,adults:key==='foursome'?4:1};prepared=false;
+ const addons=[golf?'Golf':null,children?`Minnow Camp (${children} ${children===1?'child':'children'})`:null].filter(Boolean).join(', ')||'None';
+ $('email-6').querySelector('.email-personalize p').innerHTML=`Ticket type: ${name}<br>Additional experiences: ${addons}<br>Registered attendees: ${registration.adults+children}`;
+ const schedule=[...(golf?['7:15 AM — Golf check-in at Traditions Club.','8:00 AM — Shotgun start.']:[]),...(children?['12:00 PM — Minnow Camp check-in.']:[]),'12:15 PM — Event registration opens.','12:30 PM — Luncheon doors open.','1:00 PM — Shared luncheon.','1:40 PM — Keynote.','2:45 PM — Career & Business Market opens.','4:30 PM — Event concludes.',...(children?['4:30–5:00 PM — Minnow Camp pickup.']:[])];
+ $('email-6').querySelector('ul').innerHTML=schedule.map(t=>`<li>${t}</li>`).join('');
+ const lists=$('email-7').querySelectorAll('ul');lists[0].innerHTML=schedule.map(t=>`<li>${t}</li>`).join('');lists[1].innerHTML=[...(golf?['Golf participants should arrive before the 8:00 AM shotgun start.']:[]),...(children?['Bring required Minnow Camp registration and authorized pickup information.']:[]),'Market Passport drawing takes place at 4:15 PM. You must be present to win.'].map(t=>`<li>${t}</li>`).join('');
+ $('confirmationStage').hidden=false;$('prepareActions').hidden=false;$('reminderStage').hidden=true;$('toStep7').disabled=true;updateLocks();$('confirmationStage').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('showReminder').onclick=()=>{if(step!==6||!registration||prepared)return;prepared=true;$('reminderStage').hidden=false;$('toStep7').disabled=false;$('prepareActions').hidden=true;updateLocks();$('reminderStage').scrollIntoView({behavior:'smooth',block:'start'});};
+$('toStep7').onclick=()=>{
+ if(step!==6||outcome==='registered'&&!prepared||outcome==='notyet'&&retryDecision!=='no')return;
+ const registered=outcome==='registered';$('eventRegistered').hidden=!registered;$('eventUnregistered').hidden=registered;
+ $('eventLead').textContent=registered?'The day has arrived. Record whether the registered former student actually attends.':'The event has arrived without a completed registration. Continue to the appropriate follow-up.';
+ if(registered)$('eventDetails').textContent=`Registered for ${registration.name}${registration.children?` with ${registration.children} Minnow Camp ${registration.children===1?'child':'children'}`:''}. Attendance is confirmed separately from registration.`;
+ else attendance='unregistered';$('toStep8').disabled=registered&&!attendance;show(7);if(!registered)$('toStep8').click();
+};
+document.querySelectorAll('[data-attendance]').forEach(b=>b.onclick=()=>{if(step!==7||attendance)return;clearFrom(8);attendance=b.dataset.attendance;document.querySelectorAll('[data-attendance]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b);});$('toStep8').disabled=false;$('toStep8').click();});
+$('toStep8').onclick=()=>{
+ if(step!==7||!attendance)return;
+ const attended=attendance==='attended',missed=attendance==='missed';$('afterAttended').hidden=!attended;$('afterMissed').hidden=!missed;$('afterNurture').hidden=attended||missed;
+ $('afterTitle').textContent=attended?'Thank them. Keep the connection going.':missed?'They couldn’t make it. Keep the door open.':'The event is over. The relationship is not.';
+ $('afterLead').textContent=attended?'Thank attendees, request feedback and point them toward ongoing Aggie Network opportunities.':missed?'Acknowledge the missed event without assuming why. Offer other ways to stay connected.':'End Howdy & Connect acquisition. Where communications preferences permit, nurture through other Association opportunities.';
+ $('afterDetail').textContent=attended?'Use confirmed participation and subsequent engagement—not just pre-event clicks—to recommend relevant A&M Clubs, class activities and future AFS events.':'Offer A&M Clubs, class activities and future events. Do not imply attendance or send an attendee feedback request.';show(8);
+};
+$('toStep9').onclick=()=>{
+ if(step!==8)return;
+ const p=data[persona], lead=experiences[chosenPrimary()].name, first=p.name.split(' ')[0];
+ const concerns={value:['Value of attending','Explained what is included and why the day is worth attending.'],connections:['Making new connections','Highlighted opportunities to meet other Aggies.'],travel:['Travel and scheduling','Shared the event schedule and planning details.'],family:['Family arrangements','Explained Minnow Camp and practical information for families.'],cost:['Ticket costs','Explained ticket prices, inclusions and optional add-ons.']};
+ const concern=concerns[consideration]||concerns.value;
+ const attended=attendance==='attended', missed=attendance==='missed', registered=outcome==='registered';
+ $('summaryTitle').textContent=`${first}’s Howdy & Connect journey`;
+ $('summaryLead').textContent=attended?`${first} registered and attended Howdy & Connect.`:missed?`${first} registered but did not attend Howdy & Connect.`:`${first} did not register for Howdy & Connect.`;
+ $('summaryInterests').textContent=`${first} explored ${interests.map(k=>experiences[k].name).join(' and ')}. The latest click helped determine the focus of the next email.`;
+ $('summaryResponse').textContent=`Featured ${lead}. ${concern[1]} ${firstOutcome==='notyet'?'Sent a registration follow-up. ':''}${registered?'Stopped registration invitations once the ticket was booked.':'Ended event promotion after the follow-up.'}`;
+ $('summaryLearning').textContent=attended?'The campaign identified an interest, secured a registration and recorded attendance. Continued engagement is still to be measured.':missed?'A completed registration does not guarantee attendance. The next message should reflect that difference.':'An interest click does not guarantee a registration. The reason for not registering is not necessarily known.';
+ $('summaryNext').textContent=attended?'Thank the guest, ask for feedback and share ways to stay involved through A&M Clubs, class activities and future events.':missed?'Acknowledge that the guest missed the event and share other ways to connect.': 'Share relevant future Association opportunities, respecting communication preferences.';
+ const route=[['Invitation','Introduced all four experiences'],['Interest',lead],['Consideration',concern[0]],['Registration',registered?'Ticket booked':'Did not register'],['Event day',attended?'Attended':missed?'Did not attend':'Not registered'],['Follow-up',attended?'Thank-you and feedback':missed?'Missed-event follow-up':'Future opportunities']];
+ document.getElementById('journeyRecap').replaceChildren(...route.map(([title,detail])=>{const li=document.createElement('li');const b=document.createElement('strong');b.textContent=title;const t=document.createElement('span');t.textContent=detail;li.append(b,t);return li;}));show(9);
+};
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.back).scrollIntoView({behavior:'smooth',block:'start'})));
+function reset(){persona=null;interests=[];clearFrom(2);syncInterests();$('toStep2').disabled=true;document.querySelectorAll('details').forEach(d=>d.open=false);document.querySelectorAll('.persona,.choice,.option').forEach(b=>{b.classList.remove('selected','flipped');b.setAttribute('aria-pressed','false');});document.querySelectorAll('.persona').forEach(b=>{b.classList.remove('profile-flipped');b.setAttribute('aria-expanded','false');b.querySelector('.profile-back').setAttribute('aria-hidden','true');b.querySelector('.profile-front').setAttribute('aria-hidden','false');b.setAttribute('aria-label','View profile of '+data[b.dataset.persona].name);});show(1);}
+$('restart').onclick=reset;$('switchPersona').onclick=()=>{const old=persona;reset();document.querySelector(`[data-persona="${old==='anna'?'justin':'anna'}"]`).click();};
+
+// Realistic single-click CTA navigation within this simulated campaign.
+function addHotspot(host,label,rect,action){const b=document.createElement('button');b.type='button';b.className='mail-hotspot generated-hotspot';b.setAttribute('aria-label',label);b.title=label;let [x,y,w,h]=rect;const originalHeight=host.closest('#approvedFollow')?2193:host.closest('#afterAttended')?1938:0;if(originalHeight){y=(y*originalHeight/100-152)/(originalHeight-152)*100;h=h*originalHeight/(originalHeight-152);}b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;b.onclick=action;host.appendChild(b);}
+function wireApprovedFollow(k){const host=$('approvedFollow').querySelector('.mail-art');host.querySelectorAll('.generated-hotspot').forEach(b=>b.remove());if(!['market','minnow'].includes(k))return;
+ const advance=()=> $('toStep4').click();
+ addHotspot(host,'Explore '+experiences[k].name,[32,47.5,38,4.5],advance);
+ addHotspot(host,k==='market'?'Join us in Aggieland':'Plan your day',[30,90.2,40,4.5],advance);
+ const others=k==='market'?['luncheon','golf','minnow']:['luncheon','golf','market'];
+ others.forEach((x,i)=>addHotspot(host,'Explore '+experiences[x].name,[4+i*32,74.5,30,12],()=>{advancePivot(x);}));
+}
+function wireCTA(selector,action){document.querySelectorAll(selector).forEach(a=>{a.href='#';a.onclick=e=>{e.preventDefault();action();};});}
+wireCTA('#email-interest .email-cta',()=> $('toStep4').click());
+wireCTA('#email-4 .email-cta',()=> $('toStep5').click());
+wireCTA('#email-5 .email-cta',()=>setOutcome('registered'));
+wireCTA('#email-nudge .email-cta',()=>retry('yes'));
+wireCTA('#email-6 .email-cta',()=> $('showReminder').click());
+wireCTA('#email-7 .email-cta',()=> $('toStep7').click());
+wireCTA('#email-missed .email-cta,#email-nurture .email-cta',()=> $('toStep9').click());
+const afterArt=$('afterAttended').querySelector('.mail-art');
+addHotspot(afterArt,'Share your feedback',[29,54.5,42,5],()=> $('toStep9').click());
+addHotspot(afterArt,'Stay connected',[30,90,40,5],()=> $('toStep9').click());
+// Preserve choice cards but remove their nested Continue cues; selection is the action.
+document.querySelectorAll('.flip-continue').forEach(b=>{b.hidden=true;b.removeAttribute('tabindex');b.removeAttribute('role');});
+
+function setPH(id,text){const d=document.getElementById(id);if(!d)return;const host=d.querySelector('.email-summary-copy');let el=host.querySelector('.inbox-preheader');if(!el){el=document.createElement('span');el.className='inbox-preheader';host.append(el);}el.textContent=text;}
+function updateLocks(){
+ $('toStep7').hidden=!(outcome==='registered'&&prepared&&step===6);
+ const groups=[['#step1 .persona,#step1 .persona-confirm',step>1],['#step2 .choice,#step2 .mail-hotspot',step>2],['#step3 .option,#step3 .mail-hotspot,#step3 .email-cta,#step3 [data-pivot],#toStep4',step>3],['#step4 .option,#step4 .email-cta',step>4],['#step5 [data-outcome],#step5 .email-cta',step>5],['[data-retry],#email-nudge .email-cta',!!retryDecision||step>6],['#confirmTicket,#ticketType,#campCount',!!registration||step>6],['#showReminder,#email-6 .email-cta',prepared||step>6],['#toStep7,#email-7 .email-cta',step>6],['[data-attendance]',step>7],['#step8 .email-cta,#step8 .mail-hotspot,#toStep9',step>8]];
+ for(const [selector,locked] of groups)document.querySelectorAll(selector).forEach(el=>{el.classList.toggle('decision-locked',locked);if(locked){el.setAttribute('aria-disabled','true');el.setAttribute('tabindex','-1');}else{el.removeAttribute('aria-disabled');el.removeAttribute('tabindex');}if(el.matches('button,select')&&!['toStep7'].includes(el.id))el.disabled=locked;});
+ document.querySelectorAll('.decision-panel').forEach(panel=>{const label=panel.querySelector('.decision-eyebrow');const choices=[...panel.querySelectorAll('button:not([hidden])')];if(!label||!choices.length)return;if(!label.dataset.original)label.dataset.original=label.textContent;label.textContent=choices.every(b=>b.classList.contains('decision-locked'))?'Choice recorded ✓':label.dataset.original;});
+}
+ document.addEventListener('click',e=>{if(e.target.closest('.decision-locked')){e.preventDefault();e.stopImmediatePropagation();}},true);
+ document.querySelectorAll('.email-accordion').forEach(d=>{const label=d.querySelector('.expand-label');const sync=()=>label.textContent=d.open?'Collapse email −':'View email +';d.addEventListener('toggle',sync);sync();});
+setPH("email-1","Four experiences. One day back in Aggieland. Find your reason to reconnect.");
+setPH("email-interest","Meet the people and businesses making things happen across the Aggie Network.");
+setPH("email-4","Here's what makes Howdy & Connect worth the trip.");
+setPH("email-5","Choose your experience and join us in Aggieland on June 19.");
+setPH("email-nudge","Find the experience that makes the day worthwhile.");
+setPH("email-6","Your Howdy & Connect registration is confirmed. Here's what comes next.");
+setPH("email-7","Your quick guide to Howdy & Connect on June 19.");
+setPH("email-missed","There are more ways to stay connected with your Aggie Network.");
+setPH("email-nurture","Find more ways to connect with fellow Aggies.");
+setPH(document.querySelector("#afterAttended details").id,"The connections don’t have to end when the event does.");
+updateLocks();
+
+function syncApprovedMeta(){document.querySelectorAll('.approved-mail').forEach(a=>{const d=a.closest('details'),summary=d.querySelector('summary'),copy=summary.querySelector('.email-summary-copy'),meta=a.querySelector('.approved-meta');if(!copy||!meta)return;const subject=copy.querySelector('strong')?.textContent||copy.querySelector('small')?.textContent||'';const ph=copy.querySelector('.inbox-preheader')?.textContent||'';if(meta.dataset.subject===subject&&meta.dataset.ph===ph)return;meta.dataset.subject=subject;meta.dataset.ph=ph;const b1=document.createElement('b'),b2=document.createElement('b');b1.textContent='SUBJECT';b2.textContent='PREHEADER';meta.replaceChildren(b1,document.createTextNode(subject),document.createElement('br'),b2,document.createTextNode(ph));});}syncApprovedMeta();const metaObserver=new MutationObserver(syncApprovedMeta);document.querySelectorAll(".email-summary-copy").forEach(el=>metaObserver.observe(el,{subtree:true,childList:true,characterData:true}));
+
+// Companion navigation never changes the selected path.
+$('jumpCurrent').onclick=()=>$(ids[step-1]).scrollIntoView({behavior:'smooth',block:'start'});
+// Read-only enlarged email viewer: close to continue the original journey.
+const viewer=document.createElement('dialog');viewer.className='email-view-dialog';viewer.setAttribute('aria-label','Enlarged email preview');viewer.innerHTML='<div class="email-view-toolbar"><span>Enlarged email preview</span><button class="email-view-close" type="button">Close ×</button></div><div class="email-view-content"></div>';document.body.append(viewer);
+let viewerTrigger=null;viewer.querySelector('button').onclick=()=>viewer.close();viewer.addEventListener('close',()=>{viewer.querySelector('.email-view-content').replaceChildren();viewerTrigger?.focus();});viewer.addEventListener('click',e=>{if(e.target===viewer){const r=viewer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close();}});
+for(const d of document.querySelectorAll('.email-accordion')){const b=document.createElement('button');b.type='button';b.className='email-enlarge';b.textContent='Enlarge email ↗';b.onclick=()=>{const original=[...d.querySelectorAll('.approved-mail,.email-mock')].find(x=>!x.hidden&&!x.closest('[hidden]'));if(!original)return;const copy=original.cloneNode(true);copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));copy.querySelectorAll('.mail-hotspot').forEach(x=>x.remove());copy.querySelectorAll('button,a,input,select').forEach(x=>{x.removeAttribute('href');x.setAttribute('tabindex','-1');x.setAttribute('aria-disabled','true');if(x.matches('button,input,select'))x.disabled=true;});copy.querySelectorAll('img').forEach(x=>{x.loading='eager';if(x.getAttribute('src'))x.src=assetURL(x.getAttribute('src'));});viewer.querySelector('.email-view-content').replaceChildren(copy);viewerTrigger=b;viewer.showModal();};d.append(b);}
+
+</script>
+</body></html>
